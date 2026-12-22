@@ -126,7 +126,7 @@ Không sửa dữ liệu gốc.
 Đưa notebook lên, thay `<tên>`:
 
 ```powershell
-git add notebooks/eda_<tên>.ipynb ke-hoach/<tên>.md
+git add notebooks/eda_<tên>.ipynb ke-hoach/2026-12-22/<tên>.md
 git commit -m "EDA: <tên>"
 git push -u origin eda/<tên>
 ```
