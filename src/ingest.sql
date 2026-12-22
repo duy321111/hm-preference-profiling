@@ -26,6 +26,7 @@ FROM read_csv(
         'sales_channel_id': 'INTEGER'
     }
 )
-WHERE t_dat BETWEEN getvariable('start_date') AND getvariable('end_date');
+WHERE (getvariable('start_date') IS NULL OR t_dat >= getvariable('start_date'))
+  AND (getvariable('end_date') IS NULL OR t_dat <= getvariable('end_date'));
 
 COMMIT;
