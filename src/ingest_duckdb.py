@@ -18,22 +18,28 @@ def csv_path(data_dir: Path, filename: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv-dir", type=Path, required=True)
-    parser.add_argument("--db", type=Path, default=Path("data/hm.duckdb"))
-    parser.add_argument("--start", type=date.fromisoformat, default=date(2020, 3, 23))
-    parser.add_argument("--end", type=date.fromisoformat, default=date(2020, 9, 22))
+    parser.add_argument("--db", type=Path, help="Output DuckDB file")
+    parser.add_argument("--start", type=date.fromisoformat, help="First transaction date to include")
+    parser.add_argument("--end", type=date.fromisoformat, help="Last transaction date to include")
     args = parser.parse_args()
-    if args.start > args.end:
+    if args.start is not None and args.end is not None and args.start > args.end:
         parser.error("--start must be on or before --end")
-    if args.db.exists():
-        parser.error(f"{args.db} already exists. Choose a new output with --db.")
+    database = args.db
+    if database is None:
+        if args.start is None and args.end is None:
+            database = Path("data/hm_full.duckdb")
+        else:
+            database = Path("data/hm_sample.duckdb")
+    if database.exists():
+        parser.error(f"{database} already exists. Choose a new output with --db.")
 
     articles = csv_path(args.csv_dir, "articles.csv")
     customers = csv_path(args.csv_dir, "customers.csv")
     transactions = csv_path(args.csv_dir, "transactions_train.csv")
     sql = Path(__file__).with_name("ingest.sql").read_text(encoding="utf-8")
-    args.db.parent.mkdir(parents=True, exist_ok=True)
+    database.parent.mkdir(parents=True, exist_ok=True)
 
-    with duckdb.connect(str(args.db)) as connection:
+    with duckdb.connect(str(database)) as connection:
         connection.execute("SET VARIABLE articles_csv = ?", [str(articles)])
         connection.execute("SET VARIABLE customers_csv = ?", [str(customers)])
         connection.execute("SET VARIABLE transactions_csv = ?", [str(transactions)])
@@ -48,7 +54,7 @@ def main() -> None:
         ).fetchone()
         print(f"Transaction dates: {first} to {last}")
 
-    print(f"Database: {args.db.resolve()}")
+    print(f"Database: {database.resolve()}")
 
 
 if __name__ == "__main__":
