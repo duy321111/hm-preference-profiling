@@ -6,28 +6,28 @@ Xong việc nào đánh dấu `[x]` việc đó. Cách làm chi tiết ở [chun
 
 ## CP1. Local DB (14:15)
 
-- [ ] Nạp đủ 31.788.324 giao dịch
-- [ ] Viết SQL cho 6 phép kiểm tra trong `notebooks/eda_huy.ipynb`
+- [x] Nạp đủ 31.788.324 giao dịch
+- [x] Viết SQL cho 6 phép kiểm tra trong `notebooks/eda_huy.ipynb`
 - [ ] Gửi số vào nhóm, khớp với hai người kia
 
 ## CP2. Cụm Spark (15:00)
 
-- [ ] Chạy được một câu SQL trên Spark, ra cùng số với DuckDB
+- [x] Chạy được một câu SQL trên Spark, ra cùng số với DuckDB
 - [ ] Nói được master, worker và executor khác nhau thế nào
 
 ## CP3. Soi bảng customers (16:45)
 
 Chọn **2 trong 3** điểm, mỗi điểm đi đủ 5 bước:
 
-- [ ] **FN và Active trống khoảng 2/3.** Mất dữ liệu, hay ô trống có nghĩa riêng? Gợi ý: đối chiếu với `fashion_news_frequency`.
-- [ ] **Một mã bưu chính đông bất thường.** Mã đông nhất gấp bao nhiêu lần mã thứ hai? Khách ở đó mua khác người khác thế nào?
+- [x] **FN và Active trống khoảng 2/3.** Mất dữ liệu, hay ô trống có nghĩa riêng? Gợi ý: đối chiếu với `fashion_news_frequency`.
+- [x] **Một mã bưu chính đông bất thường.** Mã đông nhất gấp bao nhiêu lần mã thứ hai? Khách ở đó mua khác người khác thế nào?
 - [ ] **Người mua nhiều nhất.** Mua bao nhiêu món, trong bao nhiêu ngày? Có giống khách thật không?
 
 **Xong khi:** notebook chạy từ đầu đến cuối không lỗi, và bạn giải thích được 2 điểm lạ mà không nhìn màn hình.
 
 ## CP4. Review (17:30)
 
-- [ ] Mở pull request cho bài của mình
+- [x] Mở pull request cho bài của mình
 - [ ] Review bài của **trdphat**, hỏi ít nhất 3 câu
 - [ ] Trả lời câu hỏi của **Duy** về bài mình
 
