@@ -18,13 +18,13 @@ Xong việc nào đánh dấu `[x]` việc đó. Cách làm chi tiết ở [chun
 
 ## CP3. Soi bảng articles và cột price (16:45)
 
-Chọn **2 trong 3** điểm, mỗi điểm đi đủ 5 bước:
+Mình chọn 2 câu về giá để trình bày. Phần `Unknown` có làm thêm trong [notebook](../../notebooks/eda_trdphat.ipynb).
 
-- [ ] **Giá cao nhất chưa tới 1.** Đơn vị là gì? Gợi ý: thử nhân với 590 rồi xem phần lẻ.
-- [ ] **Nhóm hàng `Unknown`.** Bên trong là món gì, chiếm bao nhiêu phần trăm lượt mua? Đoán lại nhóm được không?
-- [ ] **Một món có nhiều mức giá.** Bao nhiêu phần trăm lượt mua có giá thấp hơn mức cao nhất của món đó trên 10%? Có phải giảm giá không?
-
-**Xong khi:** notebook chạy từ đầu đến cuối không lỗi, và bạn giải thích được 2 điểm lạ mà không nhìn màn hình.
+- [x] **Giá cao nhất chỉ 0,591525.** Thử nhân 590 thì 77,83% lượt mua có giá đuôi 99 như 9,99 hay 19,99. Vẫn chưa biết đơn vị tiền nên giữ nguyên `price`.
+- [x] **Cùng một món, nhiều giá.** 42,58% lượt mua có giá thấp hơn mức cao nhất ghi nhận của cùng mã trên 10%. Chưa biết giá niêm yết lúc mua nên chưa thể gọi là giảm giá.
+- [x] **Nhóm `Unknown`.** Chiếm 1,23% lượt mua. Đầm và quần dài bán nhiều nhất trong nhóm này. Dựa vào `product_code` thì chỉ đoán được nhóm cho 58 trong 3.873 mã.
+- [x] Chạy lại notebook với Parquet và DuckDB của CP1, hai bên ra cùng số.
+- [ ] Tập giải thích 2 câu về giá mà không nhìn màn hình.
 
 ## CP4. Review (17:30)
 
