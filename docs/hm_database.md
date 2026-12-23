@@ -21,7 +21,7 @@ Giao dịch trải từ **20/09/2018 đến 22/09/2020**. Kiểu cột bên dư�
 
 | Bảng | Người phụ trách | Phần mô tả hoặc phân tích |
 |---|---|---|
-| `transactions` | | |
+| `transactions` | Duy | Mô tả 5 cột, nguồn xác nhận kênh bán, giá và cách ghi nhận hàng trả lại. Phân tích mua lặp, ngày cao điểm và nhịp mua lại ([PR 8](https://github.com/duy321111/hm-preference-profiling/pull/8)). |
 | `customers` | Huy | Mô tả ý nghĩa, giá trị và nguồn của 7 cột. Phân tích hai điểm lạ: `FN` và `Active` trống khoảng 2/3, và một mã bưu chính đông bất thường ([PR 9](https://github.com/duy321111/hm-preference-profiling/pull/9)). |
 | `articles` | Phát | |
 
@@ -36,8 +36,10 @@ Nguồn `transactions_train.csv`. Một dòng mua một mặt hàng trong ngày.
 | `t_dat` | `DATE` | Ngày mua. Dữ liệu có độ chi tiết theo ngày. |
 | `customer_id` | `VARCHAR` | Mã khách hàng, liên kết với bảng customers. |
 | `article_id` | `VARCHAR` | Mã mặt hàng, liên kết với bảng articles. |
-| `price` | `DOUBLE` | Giá trị giá ghi trong dòng mua. Thang giá và đơn vị tiền tệ chưa được xác nhận. |
-| `sales_channel_id` | `INTEGER` | Mã kênh. Quy ước nhóm sử dụng 1 cho cửa hàng và 2 cho trực tuyến. |
+| `price` | `DOUBLE` | Giá trị giá do H&M cung cấp để phân tích. H&M không công bố giá thật; số trong bảng không biểu thị giá theo một loại tiền tệ cụ thể. Xem [xác nhận về giá](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/discussion/306016). |
+| `sales_channel_id` | `INTEGER` | Mã kênh bán. H&M xác nhận **1 là cửa hàng, 2 là trực tuyến**. Xem [phản hồi của ban tổ chức](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/discussion/305952). |
+
+**Lưu ý về hàng trả lại:** H&M xác nhận bảng chứa tất cả giao dịch đã xảy ra, kể cả món bị trả lại sau đó. Bảng không có cột đánh dấu trả hàng nên chưa thể xác định khách đã giữ món nào. Khi xây hồ sơ sở thích, lượt mua là tín hiệu cần kiểm chứng thêm. [Phản hồi của FridaRim — Competition Host](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/discussion/305952).
 
 ## `customers`
 
@@ -127,4 +129,4 @@ LIMIT 10;
 - Theo mô tả H&M, các dòng giao dịch giống nhau đại diện cho nhiều lượt mua cùng mặt hàng. Khi đếm số món, giữ từng dòng. Khi đo nhịp quay lại, dùng một mốc cho mỗi khách và ngày.
 - Bảng giao dịch không có giờ mua, mã hóa đơn hoặc lịch gửi thông điệp. Có thể đánh giá tuần khách mua lại, nhưng cần thêm dữ liệu tiếp cận và thử nghiệm để đo tác động của lời nhắc.
 - `customers` cung cấp thuộc tính hồ sơ, không có lịch sử thay đổi theo ngày. Giá ghi trong `price` dùng được để so sánh tương đối; không tự gán đơn vị tiền tệ.
-- Nguồn chính: [H&M Personalized Fashion Recommendations — Data](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data). Mô tả cột cộng đồng: [Personalized Fashion Recommendations](https://github.com/mt-cs/Personalized-Fashion-Recommendations#-dataset). Quy ước kênh: [kế hoạch của nhóm](../ke-hoach/2026-12-22/chung.md).
+- Nguồn chính: [H&M Personalized Fashion Recommendations — Data](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data). Mô tả cột cộng đồng: [Personalized Fashion Recommendations](https://github.com/mt-cs/Personalized-Fashion-Recommendations#-dataset). H&M xác nhận [kênh bán và hàng trả lại](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/discussion/305952) và giải thích [giá trong dữ liệu](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/discussion/306016).
