@@ -43,15 +43,29 @@ Nguồn `transactions_train.csv`. Một dòng mua một mặt hàng trong ngày.
 
 Nguồn `customers.csv`. Một khách hàng.
 
-| Cột | Kiểu DuckDB | Ý nghĩa |
-|---|---|---|
-| `customer_id` | `VARCHAR` | Mã định danh khách hàng, dùng để nối với giao dịch. |
-| `FN` | `DOUBLE` | Cờ liên quan đến Fashion News theo diễn giải tham khảo. Dữ liệu có giá trị 1 hoặc NULL. |
-| `Active` | `DOUBLE` | Cờ hoạt động. Tiêu chí xác định và ý nghĩa NULL chưa được xác nhận. |
-| `club_member_status` | `VARCHAR` | Nhãn trạng thái hội viên. |
-| `fashion_news_frequency` | `VARCHAR` | Nhãn tần suất nhận bản tin. Phân biệt chữ NONE, chữ None và SQL NULL khi kiểm tra dữ liệu. |
-| `age` | `BIGINT` | Tuổi ghi trong hồ sơ. Giữ nhóm chưa rõ tuổi khi phân tích. |
-| `postal_code` | `VARCHAR` | Mã bưu chính đã ẩn danh. Có thể nhóm theo mã; mã không cung cấp tên khu vực. |
+| Cột | Kiểu DuckDB | Ý nghĩa | Giá trị trong dữ liệu | Nguồn định nghĩa |
+|---|---|---|---|---|
+| `customer_id` | `VARCHAR` | Mã định danh khách hàng, dùng để nối với `transactions`. | Chuỗi 64 ký tự, không trùng, không trống. | Cộng đồng |
+| `FN` | `DOUBLE` | Khách có nhận bản tin Fashion News của H&M hay không. | `1`: 476.930 khách (34,8%). NULL: 895.050 (65,2%). Không có giá trị `0`. | H&M |
+| `Active` | `DOUBLE` | Khách còn nhận liên lạc từ H&M hay không. Cột này không cho biết khách còn mua hàng hay không. | `1`: 464.404 khách (33,8%). NULL: 907.576 (66,2%). Không có giá trị `0`. | H&M |
+| `club_member_status` | `VARCHAR` | Trạng thái hội viên của khách. | `ACTIVE` 1.272.491, `PRE-CREATE` 92.960, `LEFT CLUB` 467, NULL 6.062. | Cộng đồng |
+| `fashion_news_frequency` | `VARCHAR` | Tần suất nhận bản tin Fashion News. | `NONE` 877.711, `Regularly` 477.416, `Monthly` 842, `None` 2, NULL 16.009. | Cộng đồng |
+| `age` | `BIGINT` | Tuổi của khách. | Từ 16 đến 99, trung vị 32. NULL: 15.861 khách (1,2%). | Cộng đồng |
+| `postal_code` | `VARCHAR` | Mã bưu chính đã ẩn danh. Có thể nhóm khách theo mã, nhưng không biết mã đó là khu vực nào. | Chuỗi 64 ký tự, 352.899 mã khác nhau, không trống. | Cộng đồng |
+
+Nguồn định nghĩa:
+
+- **H&M:** người tổ chức cuộc thi (FridaRim) [trả lời trên diễn đàn Kaggle](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/discussion/305952).
+- **Cộng đồng:** [từ điển cột trên Hugging Face](https://huggingface.co/datasets/einrafh/hnm-fashion-recommendations-data) do người dùng einrafh viết, H&M chưa xác nhận. Trang này ghi ngược `sales_channel_id` so với câu trả lời của H&M, nên cần đối chiếu trước khi dùng.
+
+Lưu ý khi dùng bảng `customers`:
+
+- Chưa tìm thấy nguồn giải thích NULL ở `FN` và `Active`. Nếu coi NULL là "không", hãy ghi rõ đó là giả định của nhóm.
+- `FN` và `fashion_news_frequency` không khớp hoàn toàn: 2.119 khách có `FN` NULL nhưng tần suất là `Regularly` hoặc `Monthly`, và 791 khách có `FN = 1` nhưng tần suất là `NONE` hoặc `None`.
+- Trong `fashion_news_frequency`, chữ `NONE`, chữ `None` và NULL là ba giá trị khác nhau. Khi phân tích, nên để NULL thành nhóm riêng.
+- Chưa tìm thấy nguồn giải thích nhãn `PRE-CREATE`.
+- Một mã bưu chính có tới 120.303 khách, trong khi mã đứng thứ hai chỉ có 261. Chưa rõ nguyên nhân, nên tách mã này ra khi phân tích theo khu vực.
+- 9.699 khách không có giao dịch nào trong `transactions`.
 
 ## `articles`
 
