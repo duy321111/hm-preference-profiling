@@ -23,7 +23,7 @@ Giao dịch trải từ **20/09/2018 đến 22/09/2020**. Kiểu cột bên dư�
 |---|---|---|
 | `transactions` | | |
 | `customers` | | |
-| `articles` | | |
+| `articles` | Phát | |
 
 Cả nhóm dùng chung schema và khóa nối. Khi phân tích giao dịch theo nhóm hàng hoặc nhóm khách, nối các bảng cần thiết theo phần [cách nối bảng](#cách-nối-bảng). Chi tiết nằm trong [kế hoạch M1](../ke-hoach/2026-12-22/README.md).
 
@@ -59,12 +59,12 @@ Nguồn `articles.csv`. Một mã mặt hàng trong danh mục.
 
 | Cột | Kiểu DuckDB | Ý nghĩa |
 |---|---|---|
-| `article_id` | `VARCHAR` | Mã mặt hàng; dùng để nối với giao dịch. Giữ dạng văn bản để bảo toàn số 0 ở đầu. |
+| `article_id` | `VARCHAR` | Mã mặt hàng; dùng để nối với bảng transaction |
 | `product_code` | `VARCHAR` | Mã mẫu sản phẩm, có thể dùng chung cho nhiều biến thể. |
 | `prod_name` | `VARCHAR` | Tên sản phẩm trong danh mục. |
 | `product_type_no` | `BIGINT` | Mã loại sản phẩm. |
-| `product_type_name` | `VARCHAR` | Tên loại sản phẩm, ví dụ Trousers hoặc Sweater. |
-| `product_group_name` | `VARCHAR` | Nhóm phân loại rộng hơn loại sản phẩm. |
+| `product_type_name` | `VARCHAR` | Tên phân loại sản phẩm, ví dụ Trousers hoặc Sweater. |
+| `product_group_name` | `VARCHAR` | Nhóm phân loại rộng hơn loại sản phẩm. ví dụ: trang phục thân trên/ trang phục mặc bên trong |
 | `graphical_appearance_no` | `BIGINT` | Mã kiểu họa tiết. |
 | `graphical_appearance_name` | `VARCHAR` | Tên kiểu họa tiết, ví dụ Solid hoặc Stripe. |
 | `colour_group_code` | `VARCHAR` | Mã nhóm màu. |
@@ -76,14 +76,16 @@ Nguồn `articles.csv`. Một mã mặt hàng trong danh mục.
 | `department_no` | `BIGINT` | Mã bộ phận trong danh mục. |
 | `department_name` | `VARCHAR` | Tên bộ phận trong danh mục. |
 | `index_code` | `VARCHAR` | Mã nhánh danh mục. |
-| `index_name` | `VARCHAR` | Tên nhánh danh mục. |
+| `index_name` | `VARCHAR` | Tên nhóm danh mục, ngành hàng.  |
 | `index_group_no` | `BIGINT` | Mã nhóm nhánh danh mục. |
-| `index_group_name` | `VARCHAR` | Tên nhóm nhánh danh mục. |
+| `index_group_name` | `VARCHAR` | Tên nhóm nhánh danh mục theo đối tượng sử dụng |
 | `section_no` | `BIGINT` | Mã phân khu danh mục. |
-| `section_name` | `VARCHAR` | Tên phân khu danh mục. |
+| `section_name` | `VARCHAR` | Tên phân khu danh mục theo lĩnh vực. Ví dụ: đồ thể thao nam... |
 | `garment_group_no` | `BIGINT` | Mã nhóm hàng may mặc. |
-| `garment_group_name` | `VARCHAR` | Tên nhóm hàng may mặc. Notebook EDA dùng cột này khi tính nhóm hàng khách mua nhiều nhất. |
+| `garment_group_name` | `VARCHAR` | Tên nhóm hàng may mặc theo đặc tính/ nhóm trang phục. Ví dụ: trang phục ngoài trời, ban đêm, đồ bơi... |
 | `detail_desc` | `VARCHAR` | Mô tả sản phẩm dạng văn bản. |
+
+Lưu ý:index_name mang hàm nghĩa rộng hơn section_name
 
 ## Cách nối bảng
 
