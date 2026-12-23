@@ -19,11 +19,11 @@ Giao dịch trải từ **20/09/2018 đến 22/09/2020**. Kiểu cột bên dư�
 
 ## Phân công theo bảng
 
-| Người phụ trách | Bảng | Phần phân tích |
+| Bảng | Người phụ trách | Phần mô tả hoặc phân tích |
 |---|---|---|
-| **Duy** | `transactions` | Ngày và kênh bán, dòng mua lặp, ngày cao điểm và nhịp mua lại. |
-| **Huy** | `customers` | Thuộc tính khách hàng, dữ liệu thiếu và các nhóm khách cần đối chiếu. |
-| **Phát (trdphat)** | `articles` | Loại hàng, nhóm hàng, thuộc tính sản phẩm và phân tích giá khi nối với giao dịch. |
+| `transactions` | | |
+| `customers` | | |
+| `articles` | | |
 
 Cả nhóm dùng chung schema và khóa nối. Khi phân tích giao dịch theo nhóm hàng hoặc nhóm khách, nối các bảng cần thiết theo phần [cách nối bảng](#cách-nối-bảng). Chi tiết nằm trong [kế hoạch M1](../ke-hoach/2026-12-22/README.md).
 
