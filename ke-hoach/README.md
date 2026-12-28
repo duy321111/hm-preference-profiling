@@ -2,11 +2,12 @@
 
 Mỗi ngày một thư mục, đặt tên theo dạng `năm-tháng-ngày` để tự xếp đúng thứ tự.
 
-**Đang làm: [2026-12-22](2026-12-22/README.md)**
+**Đang làm: [2026-12-28](2026-12-28/README.md)**
 
 | Ngày | Mục tiêu |
 |---|---|
 | [2026-12-22](2026-12-22/README.md) | Local DB, cụm Spark, EDA riêng rồi gộp một báo cáo, chuẩn bị báo cáo 23/12 |
+| [2026-12-28](2026-12-28/README.md) | M2: dựng bảng hồ sơ sở thích và từ điển cột, xong trong 31/12 |
 
 ## Thêm kế hoạch ngày mới
 
