@@ -113,7 +113,7 @@ Vậy ở NBT, phần hơn chủ yếu nhờ dùng thói quen mua thay cho tuổ
 
 ### Khi nào thì đổi ý
 
-Chỉ đổi khi hơn rõ ở cả bốn ngày chốt: từ 1 điểm trở lên với NBC và NBT, lớn hơn sai số với NBP. Ví dụ, không tính lúc cửa hàng đóng cửa thì NBC lên 75,9%, chỉ hơn 0,1 điểm và chỉ hơn ở hai ngày chốt, nên chưa đáng đổi.
+Chỉ đổi khi hơn rõ ở cả bốn ngày chốt: từ 1 điểm trở lên với NBC và NBT, lớn hơn sai số với NBP. Ví dụ, không tính lúc cửa hàng đóng cửa thì NBC chỉ hơn 0,1 và 0,4 điểm ở hai ngày chốt, hai ngày còn lại không đổi, nên chưa đáng đổi luật.
 
 | Nếu thấy | Thì |
 |---|---|
