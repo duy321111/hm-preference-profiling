@@ -41,7 +41,7 @@ Ba người phải làm giống nhau ở những chỗ dưới đây thì ba b�
 - **Lượt mua:** một khách mua một mã món trong một ngày. Mua 3 áo cùng mã và 1 quần khác mã trong một ngày tính là 2 lượt mua và 1 ngày mua.
 - **Ngày mua:** một ngày khách có mua hàng, dù mua bao nhiêu món.
 
-### 1. Bảng gồm những ai, dữ liệu nào
+### 1. Danh sách khách và dữ liệu đầu vào
 
 | Việc | Quy ước | Lý do và tác dụng |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Ba người phải làm giống nhau ở những chỗ dưới đây thì ba b�
 
 Trong các kết quả dưới đây, **điểm phần trăm** là hiệu giữa hai tỷ lệ. Ví dụ, tỷ lệ đúng tăng từ 55% lên 56% là tăng 1 điểm phần trăm, tương đương thêm 10 trường hợp đúng trên cùng 1.000 trường hợp.
 
-### 2. Tính từng cột
+### 2. Cách tính các thuộc tính hồ sơ
 
 | Việc | Quy ước | Ví dụ | Lý do và tác dụng |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Trong các kết quả dưới đây, **điểm phần trăm** là hiệu giữa
 
 M1 ghi tỷ lệ dự đoán kênh đúng 75,8% khi đếm ngày mua và 74,2% khi đếm món. Cần đối chiếu kỳ đánh giá và cách xử lý ngày mua ở cả hai kênh.
 
-### 3. Khi hai giá trị đứng đầu có số lần bằng nhau
+### 3. Cách chọn nhãn khi số lượt mua bằng nhau
 
 | Cột | Nếu bằng nhau thì chọn | Ví dụ | Lý do và tác dụng |
 | --- | --- | --- | --- |
@@ -73,14 +73,14 @@ M1 ghi tỷ lệ dự đoán kênh đúng 75,8% khi đếm ngày mua và 74,2% k
 
 M1 ghi mức cải thiện 0,7–0,8 điểm phần trăm so với chọn theo chữ cái, 0,4–1,2 điểm so với chọn theo lần mua gần nhất, và 0,3–0,7 điểm so với luôn chọn online khi hòa kênh. Cần đối chiếu phép thử gốc để xác nhận cách chấm.
 
-### 4. Nhìn lại bao xa
+### 4. Khoảng thời gian dùng để tính hồ sơ
 
 | Cột | Dùng lịch sử nào? | Lý do và tác dụng |
 | --- | --- | --- |
 | Sở thích sản phẩm, mức giá và kênh mua | Toàn bộ lịch sử đến hết ngày chốt. | Giữ thông tin về thói quen dài hạn, kể cả với khách lâu rồi chưa mua. Trong phép thử của Huy, chỉ dùng 90–365 ngày gần nhất cho tỷ lệ gợi ý trúng thấp hơn 0,2–0,9 điểm phần trăm. |
 | Số ngày mua | Dùng 365 ngày làm cột chính. Giữ 180 ngày và toàn bộ lịch sử để so sánh. | Tách khách còn mua gần đây khỏi khách có cùng tổng số ngày mua nhưng đã lâu không mua. So với 180 ngày, dùng 365 ngày chọn thêm 8–14 khách mua trong 28 ngày tới trên mỗi 1.000 khách được chọn, ở cả bốn ngày chốt. |
 
-### 5. Khi nào ghi 0, khi nào để trống
+### 5. Cách ghi số 0 và giá trị chưa biết
 
 Ví dụ, khách chỉ mua ở cửa hàng có `online_share = 0`. Khách chưa từng mua có `online_share = NULL` vì chưa có ngày mua nào để tính tỷ lệ. Số khách trong bảng tính tại ngày chốt 28/7/2020.
 
@@ -94,7 +94,7 @@ Ví dụ, khách chỉ mua ở cửa hàng có `online_share = 0`. Khách chưa 
 
 Khách mới có 1 đến 4 lượt (452.309 khách) vẫn có hồ sơ. Ví dụ, tỷ trọng màu đen 100% có thể đến từ 1 lượt hoặc 20 lượt. Dùng `purchase_count` để biết mỗi hồ sơ dựa trên bao nhiêu lượt.
 
-### 6. Ghép và gửi bảng
+### 6. Khóa ghép bảng và cách bàn giao dữ liệu
 
 | Việc | Quy ước | Lý do và tác dụng |
 | --- | --- | --- |
