@@ -26,12 +26,12 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 ## Bảng phân công công việc
 
-Mỗi người phụ trách một câu hỏi: Bùi Gia Huy làm NBP, Trương Đức Phát làm NBC, Nguyễn Trung Duy làm NBT.
+Mỗi người phụ trách một câu hỏi: Huy làm NBP, Phát làm NBC, Duy làm NBT.
 
 | Hạng mục / Công việc | Cột mốc | Phụ trách | Trạng thái |
 |---|---|---|---|
 | Landscape Review & khảo sát hướng tiếp cận | M1 | Cả nhóm | Xong: [landscape_review.md](docs/landscape_review.md) |
-| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | Duy: giao dịch. Huy: khách hàng, NBP. Phát: sản phẩm, giá, kênh | Đang gộp. Đã vào `main`: [eda_duy](notebooks/eda_duy.ipynb), [eda_huy](notebooks/eda_huy.ipynb) |
+| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | Duy: giao dịch. Huy: khách hàng, NBP. Phát: sản phẩm, giá, kênh | Đã vào `main`: [eda_duy](notebooks/eda_duy.ipynb), [eda_huy](notebooks/eda_huy.ipynb), [eda_trdphat](notebooks/eda_trdphat.ipynb), [eda_nbp_huy](notebooks/eda_nbp_huy.ipynb), [kiem_chung_nbp_huy](notebooks/kiem_chung_nbp_huy.ipynb). Còn thiếu notebook về kênh |
 | Định nghĩa thuộc tính & build bảng Preference Profile (PySpark) | M2 | | Chưa phân công |
 | Viết Use Case Spec cho NBP / NBC / NBT | M3 | | Chưa phân công |
 | Xây dựng Baseline (Most-Popular) & Prototype | M4 | | Chưa phân công |
