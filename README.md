@@ -18,7 +18,7 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 | Cột mốc | Tuần | Mục tiêu & Đầu ra chính |
 |---|---|---|
-| **M1 — Khám phá** | 1 | Landscape review (≥5 hướng tiếp cận + trade-off, ≥2 tài liệu tham khảo) |
+| **M1 — Khám phá** | 1 | [Landscape review](docs/landscape_review.md) (≥5 hướng tiếp cận + trade-off, ≥2 tài liệu tham khảo) |
 | **M2 — Preference Profiling** | 2 | Bảng preference profile (1 dòng/khách) + data dictionary + kiểm tra tính ổn định |
 | **M3 — NBP / NBC / NBT Spec** | 3 | Use case spec cho 3 chiều (input, output, metric) và chọn use case prototype |
 | **M4 — Prototype & Đánh giá** | 4–5 | Baseline Most-Popular + Prototype trên profile + bảng so sánh & phân tích lỗi |
@@ -26,11 +26,13 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 ## Bảng phân công công việc
 
+Mỗi người phụ trách một câu hỏi: Huy làm NBP, Phát làm NBC, Duy làm NBT.
+
 | Hạng mục / Công việc | Cột mốc | Phụ trách | Trạng thái |
 |---|---|---|---|
-| Landscape Review & khảo sát hướng tiếp cận | M1 | | Chưa phân công |
-| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | | Chưa phân công |
-| Định nghĩa thuộc tính & build bảng Preference Profile (PySpark) | M2 | | Chưa phân công |
+| Landscape Review & khảo sát hướng tiếp cận | M1 | Cả nhóm | Xong: [landscape_review.md](docs/landscape_review.md) |
+| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | Duy: giao dịch. Huy: khách hàng, NBP. Phát: sản phẩm, giá, kênh | Đã vào `main`: [eda_duy](notebooks/eda_duy.ipynb), [eda_huy](notebooks/eda_huy.ipynb), [eda_trdphat](notebooks/eda_trdphat.ipynb), [eda_nbp_huy](notebooks/eda_nbp_huy.ipynb), [kiem_chung_nbp_huy](notebooks/kiem_chung_nbp_huy.ipynb). Còn thiếu notebook về kênh |
+| Định nghĩa thuộc tính & build bảng Preference Profile (PySpark) | M2 | Huy: cái gì, giá nào. Phát: ở đâu, độ nhạy giá. Duy: khi nào, từ điển cột | Đang làm: [kế hoạch 28/12](ke-hoach/2026-12-28/README.md) |
 | Viết Use Case Spec cho NBP / NBC / NBT | M3 | | Chưa phân công |
 | Xây dựng Baseline (Most-Popular) & Prototype | M4 | | Chưa phân công |
 | Đánh giá định lượng, kiểm định & phân tích lỗi | M4 | | Chưa phân công |
@@ -38,9 +40,8 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 ## Cấu trúc thư mục
 
-- `docs/` — Tài liệu tổng quan bài toán ([problem_overview.md](docs/problem_overview.md)), thiết kế và đánh giá
-- `notebooks/` — Notebook khám phá dữ liệu (EDA) và thử nghiệm
-  - [EDA kênh mua cho NBC, slide 16–19](notebooks/eda_nbc_trdphat.ipynb) — Bốn biểu đồ theo nhóm tuổi, số ngày mua, nhóm hàng và tháng. Cài `pip install -e ".[dev]"`, chọn kernel của môi trường vừa cài và chạy toàn bộ notebook. Notebook ưu tiên Parquet trong `spark_output/hm_v1/` và có thể đọc trực tiếp ba file CSV trong `data/`.
+- `docs/` — Đề bài ([project2.md](docs/project2.md)), tổng quan bài toán ([problem_overview.md](docs/problem_overview.md)), kết quả M1 ([landscape_review.md](docs/landscape_review.md))
+- `notebooks/` — Notebook khám phá dữ liệu (EDA) và thử nghiệm. Số liệu của M1 ở [m1_bang_chung.ipynb](notebooks/m1_bang_chung.ipynb)
 - `src/` — Mã nguồn PySpark xử lý dữ liệu và mô hình ([check_spark.py](src/check_spark.py))
 - `sample_data/` — Dữ liệu mẫu nhỏ để chạy thử nhanh (không đưa file raw 31.7M dòng lên Git)
 - `pyproject.toml` — Khai báo thông tin dự án và các thư viện phụ thuộc
