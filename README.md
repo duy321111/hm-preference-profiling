@@ -31,7 +31,7 @@ Mỗi người phụ trách một câu hỏi: Bùi Gia Huy làm NBP, Trương Đ
 | Hạng mục / Công việc | Cột mốc | Phụ trách | Trạng thái |
 |---|---|---|---|
 | Landscape Review & khảo sát hướng tiếp cận | M1 | Cả nhóm | Xong: [landscape_review.md](docs/landscape_review.md) |
-| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | Duy: giao dịch. Huy: khách hàng, NBP. Phát: sản phẩm, giá, kênh | Đang gộp. Đã vào `main`: [eda_duy](notebooks/eda_duy.ipynb) |
+| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | Duy: giao dịch. Huy: khách hàng, NBP. Phát: sản phẩm, giá, kênh | Đang gộp. Đã vào `main`: [eda_duy](notebooks/eda_duy.ipynb), [eda_huy](notebooks/eda_huy.ipynb) |
 | Định nghĩa thuộc tính & build bảng Preference Profile (PySpark) | M2 | | Chưa phân công |
 | Viết Use Case Spec cho NBP / NBC / NBT | M3 | | Chưa phân công |
 | Xây dựng Baseline (Most-Popular) & Prototype | M4 | | Chưa phân công |
