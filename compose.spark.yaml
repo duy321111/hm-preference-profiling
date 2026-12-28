@@ -1,0 +1,66 @@
+x-spark-common: &spark-common
+  image: ghcr.io/apache/spark-docker/spark:3.5.7-scala2.12-java17-python3-ubuntu
+  entrypoint: ["/opt/spark/bin/spark-class"]
+  environment:
+    PYSPARK_PYTHON: python3
+  volumes:
+    - .:/workspace:ro
+    - ./spark_output:/output
+
+services:
+  spark-master:
+    <<: *spark-common
+    hostname: spark-master
+    command:
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:4040:4040"
+
+  spark-worker-1:
+    <<: *spark-common
+    hostname: spark-worker-1
+    depends_on:
+      - spark-master
+    command:
+      - org.apache.spark.deploy.worker.Worker
+      - --host
+      - spark-worker-1
+      - --cores
+      - "1"
+      - --memory
+      - 1g
+      - --work-dir
+      - /tmp/spark-work
+      - --webui-port
+      - "8081"
+      - spark://spark-master:7077
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  spark-worker-2:
+    <<: *spark-common
+    hostname: spark-worker-2
+    depends_on:
+      - spark-master
+    command:
+      - org.apache.spark.deploy.worker.Worker
+      - --host
+      - spark-worker-2
+      - --cores
+      - "1"
+      - --memory
+      - 1g
+      - --work-dir
+      - /tmp/spark-work
+      - --webui-port
+      - "8081"
+      - spark://spark-master:7077
+    ports:
+      - "127.0.0.1:8082:8081"
