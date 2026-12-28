@@ -9,21 +9,23 @@
 
 ## CP2. Bảng riêng (29/12)
 
-- [ ] `purchase_days_180d` và `purchase_days_all`: số ngày mua trong 180 ngày gần nhất và trong toàn bộ lịch sử
+- [ ] `purchase_days_180d` và `purchase_days_all`: số ngày mua trong 180 ngày gần nhất và trong toàn bộ lịch sử. Giữ cả hai, M3 mới chọn
 - [ ] `last_purchase_date`, `days_since_last`: ngày mua cuối và số ngày từ đó tới ngày chốt
 - [ ] `median_gap_days`: khoảng cách giữa hai lần mua. Khách mua dưới 3 ngày thì để trống
-- [ ] Mùa và ngày trong tuần khách mua nhiều nhất
+- [ ] Mùa và ngày trong tuần khách mua nhiều nhất, chỉ tính trên 365 ngày cuối. Tính trên toàn bộ lịch sử thì tháng 8 mới có mặt một lần, còn tháng 10 đến tháng 7 có mặt hai lần
 - [ ] Qua phép kiểm tra 1, 2, 3
 
 ## CP3. Có đáng tin không (30/12)
 
-- [ ] Phép kiểm tra 4 và 5. Dữ liệu tới ngày chốt chưa đủ hai năm, nên mùa chỉ so được ở những tháng có mặt hai lần
-- [ ] Quyết định giữ hay bỏ mùa và ngày trong tuần, kèm số
-- [ ] Làm lại bằng PySpark hai phép thử lúc review M1 mới tính bằng DuckDB: 180 ngày so với toàn bộ lịch sử, và chia khách thành 9 ô theo thói quen mua ([mục 5 bản khảo sát](../../docs/landscape_review.md#5-vì-sao-chọn-vậy))
-- [ ] Mở pull request, nhờ Huy review
+- [ ] Phép kiểm tra 4 và 5 cho `median_gap_days`, mùa và ngày trong tuần. Các cột còn lại chỉ cần phép 5
+- [ ] Đếm bao nhiêu khách của kỳ đầu không mua lại ở kỳ sau, gửi Huy và Phát ghi kèm kết quả của mình
+- [ ] Quyết định giữ hay bỏ mùa và ngày trong tuần, kèm số. Bỏ cũng được, nhưng phải ghi lại là đã thử, vì đề bài có nhắc
+- [ ] Mở pull request trước 18 giờ, nhờ Huy review
 
 ## CP4 và CP5 (31/12)
 
 - [ ] Review bài của Phát, hỏi ít nhất 3 câu
-- [ ] Gộp ba phần thành `docs/data_dictionary.md`: tên, định nghĩa, cấp khách hàng, lấy từ bảng và cột nào
+- [ ] Gộp phần định nghĩa cột trong ba notebook thành `docs/data_dictionary.md`: tên, định nghĩa, cấp khách hàng, lấy từ bảng và cột nào
 - [ ] Giảng lại phần "ở đâu" của Phát
+
+**Chỉ làm khi còn giờ, không kịp thì để M4:** làm lại bằng PySpark hai phép thử lúc review M1 mới tính bằng DuckDB, gồm 180 ngày so với toàn bộ lịch sử, và chia khách thành 9 ô theo thói quen mua ([mục 5 bản khảo sát](../../docs/landscape_review.md#5-vì-sao-chọn-vậy)).
