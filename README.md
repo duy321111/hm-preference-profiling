@@ -40,6 +40,7 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 - `docs/` — Tài liệu tổng quan bài toán ([problem_overview.md](docs/problem_overview.md)), thiết kế và đánh giá
 - `notebooks/` — Notebook khám phá dữ liệu (EDA) và thử nghiệm
+  - [EDA kênh mua cho NBC, slide 16–19](notebooks/eda_nbc_trdphat.ipynb) — Bốn biểu đồ theo nhóm tuổi, số ngày mua, nhóm hàng và tháng. Cài `pip install -e ".[dev]"`, chọn kernel của môi trường vừa cài và chạy toàn bộ notebook. Notebook ưu tiên Parquet trong `spark_output/hm_v1/` và có thể đọc trực tiếp ba file CSV trong `data/`.
 - `src/` — Mã nguồn PySpark xử lý dữ liệu và mô hình ([check_spark.py](src/check_spark.py))
 - `sample_data/` — Dữ liệu mẫu nhỏ để chạy thử nhanh (không đưa file raw 31.7M dòng lên Git)
 - `pyproject.toml` — Khai báo thông tin dự án và các thư viện phụ thuộc

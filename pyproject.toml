@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "vsf"
 version = "0.1.0"
 description = "PySpark data analysis and core implementation repository"
@@ -12,4 +12,5 @@ dependencies = [
 dev = [
     "ipykernel",
     "jupyter",
+    "matplotlib>=3.7",
 ]
