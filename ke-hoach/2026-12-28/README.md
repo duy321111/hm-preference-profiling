@@ -14,13 +14,15 @@ Lý do chọn các thuộc tính nằm ở mục 9 của [bản khảo sát M1](
 
 ## Ai làm gì
 
-| Người | Chiều | Bảng nộp | Việc chung | Review bài của |
-|---|---|---|---|---|
-| Huy | Cái gì, giá nào | `profile_nbp` | Chốt quy ước, đưa code mẫu cho hai bạn | Duy |
-| Phát | Ở đâu, mua lúc giá thấp | `profile_nbc` | Ghép ba bảng thành một | Huy |
-| Duy | Khi nào | `profile_nbt` | Gộp từ điển cột | Phát |
+| Người | Chiều | Bảng nộp | Việc chung | Review bài của | Đóng góp vào hồ sơ |
+|---|---|---|---|---|---|
+| Huy | Cái gì, giá nào | `profile_nbp` | Chốt quy ước, đưa code mẫu cho hai bạn | Duy | Cho biết khách thường mua loại hàng nào, màu gì và ở mức giá nào. |
+| Phát | Ở đâu, mua lúc giá thấp | `profile_nbc` | Ghép ba bảng thành một | Huy | Cho biết khách mua ở kênh nào và giá đã mua thấp hơn mức cao nhất bao nhiêu. |
+| Duy | Khi nào | `profile_nbt` | Gộp từ điển cột | Phát | Cho biết khách mua thường xuyên đến đâu và lần gần nhất là khi nào. |
 
 ## Các checkpoint
+
+CP1 thống nhất cách đọc và tính hồ sơ. CP2–CP3 tạo bảng và kiểm tra số liệu. CP4–CP5 rà lại cách tính rồi ghép thành một bảng chung.
 
 | Checkpoint | Hạn | Phải có |
 |---|---|---|
@@ -41,66 +43,70 @@ Ba người phải làm giống nhau ở những chỗ dưới đây thì ba b�
 
 ### 1. Bảng gồm những ai, dữ liệu nào
 
-| Việc | Quy ước | Vì sao |
-|---|---|---|
-| Mỗi dòng là gì | Một khách. Đủ 1.371.980 khách, không ai bị trùng | Khách chưa mua gì cũng phải có hồ sơ |
-| Dữ liệu tới ngày nào | Hết ngày 28/7/2020 | Giống M1. Dùng giao dịch sau ngày chốt để đối chiếu dự đoán với hành vi mua thực tế |
-| Có lấy mẫu không | Không, dùng toàn bộ giao dịch | Đề cho lấy mẫu, nhưng máy chạy được hết. Ghi rõ trong từ điển cột |
-| Số tính chung cho mọi khách (hàng bán chạy, mốc giá, giá cao nhất của món) | Chỉ tính từ giao dịch trong khoảng thời gian đang dựng hồ sơ | Ví dụ, nếu giá cao nhất đến 28/7 là 100 và đến 5/8 tăng lên 120, hồ sơ ngày 28/7 dùng mức 100 |
+| Việc | Quy ước | Lý do và tác dụng |
+| --- | --- | --- |
+| Mỗi dòng là gì | Một khách. Đủ 1.371.980 khách, không ai bị trùng | Giữ đủ khách để ghép ba bảng, kể cả khách chưa mua. |
+| Dữ liệu tới ngày nào | Hết ngày 28/7/2020 | Cố định ngày chốt để hồ sơ chỉ mô tả lịch sử đến 28/7 và có thể đối chiếu với giao dịch sau đó. |
+| Có lấy mẫu không | Không, dùng toàn bộ giao dịch | Dùng đủ lịch sử trong phạm vi đã chọn để hồ sơ phản ánh mọi giao dịch hợp lệ của khách. |
+| Số tính chung cho mọi khách (hàng bán chạy, mốc giá, giá cao nhất của món) | Chỉ tính từ giao dịch trong khoảng thời gian đang dựng hồ sơ | Dùng cùng mốc cho mọi khách trong kỳ. Ví dụ, giá cao nhất đến 28/7 là 100 thì hồ sơ ngày đó dùng 100, dù đến 5/8 giá tăng lên 120. |
 
 Trong các kết quả dưới đây, **điểm phần trăm** là hiệu giữa hai tỷ lệ. Ví dụ, tỷ lệ đúng tăng từ 55% lên 56% là tăng 1 điểm phần trăm, tương đương thêm 10 trường hợp đúng trên cùng 1.000 trường hợp.
 
 ### 2. Tính từng cột
 
-| Việc | Quy ước | Ví dụ | Vì sao |
-|---|---|---|---|
-| Nhóm hàng, màu, loại món | Đếm lượt mua theo từng giá trị rồi lưu giá trị đứng đầu và tỷ trọng của nó. Mỗi lượt là một tổ hợp khách, mã món và ngày như định nghĩa ở trên | Trong 4 lượt mua có 3 lượt mua món đen và 1 lượt mua món trắng. Màu đứng đầu là đen, chiếm 3/4 = 75% | Hai khách có thể cùng mua màu đen nhiều nhất, nhưng màu đen chiếm 75% lượt mua của khách A và 100% của khách B. Lưu thêm tỷ trọng để thấy sự khác biệt này. |
-| Kênh: `online_share` | Số ngày mua online chia cho (số ngày online + số ngày ở cửa hàng). Ngày mua cả hai kênh thì mỗi kênh tính một | Thứ Hai mua ở cả hai kênh, thứ Ba chỉ mua online. Có 2 ngày online và 1 ngày cửa hàng, nên `online_share = 2/3` | M1 ghi tỷ lệ đúng là 75,8% khi đếm ngày mua và 74,2% khi đếm món. Cần ghi rõ kỳ đánh giá, kênh thực tế dùng làm đáp án và cách chấm ngày mua ở cả hai kênh |
-| Khách hay mua mức giá nào: `price_level` | So giá với món cùng loại, chia thành thấp = 1, vừa = 2, cao = 3, rồi lấy trung bình các lượt. Ghi rõ cột phân loại món và hai ngưỡng tách ba mức trong từ điển cột | 2 lượt thấp, 1 vừa, 1 cao: (1 + 1 + 2 + 3) / 4 = 1,75 | Ví dụ, một áo khoác có giá cao hơn một áo thun nhưng vẫn có thể thuộc nhóm giá thấp trong các áo khoác |
-| Khách có hay mua lúc giá thấp: `avg_below_peak` | Với mỗi lượt mua, lấy (giá cao nhất của cùng `article_id` − giá đã mua) / giá cao nhất. Tính giá cao nhất đến hết ngày chốt, rồi lấy trung bình các tỷ lệ theo khách | Nếu giá cao nhất của món đến ngày chốt là 100 và khách mua hai lượt với giá 100 và 80, hai mức chênh là 0% và 20%, trung bình 10% | Dữ liệu không ghi món nào đang khuyến mãi, nên không gọi là độ nhạy giá |
+| Việc | Quy ước | Ví dụ | Lý do và tác dụng |
+| --- | --- | --- | --- |
+| Nhóm hàng, màu, loại món | Đếm lượt mua theo từng giá trị rồi lưu giá trị đứng đầu và tỷ trọng của nó. Mỗi lượt là một tổ hợp khách, mã món và ngày như định nghĩa ở trên | Trong 4 lượt mua có 3 lượt mua món đen và 1 lượt mua món trắng. Màu đứng đầu là đen, chiếm 3/4 = 75% | Nhãn cho biết khách mua gì nhiều nhất. Tỷ trọng phân biệt khách mua đen 75% với khách mua đen 100%. |
+| Kênh: `online_share` | Số ngày mua online chia cho (số ngày online + số ngày ở cửa hàng). Ngày mua cả hai kênh thì mỗi kênh tính một | Thứ Hai mua ở cả hai kênh, thứ Ba chỉ mua online. Có 2 ngày online và 1 ngày cửa hàng, nên `online_share = 2/3` | Đếm theo ngày để một lần mua nhiều món không lấn át các ngày khác. Tỷ lệ 2/3 cho thấy khách có nhiều ngày mua online hơn ngày mua tại cửa hàng. |
+| Khách hay mua mức giá nào: `price_level` | So giá với món cùng loại, chia thành thấp = 1, vừa = 2, cao = 3, rồi lấy trung bình các lượt. Ghi rõ cột phân loại món và hai ngưỡng tách ba mức trong từ điển cột | 2 lượt thấp, 1 vừa, 1 cao: (1 + 1 + 2 + 3) / 4 = 1,75 | So trong cùng loại món để biết khách thường mua ở mức thấp, vừa hay cao của loại đó. Ví dụ, áo khoác giá thấp vẫn có thể đắt hơn áo thun. |
+| Khách có hay mua lúc giá thấp: `avg_below_peak` | Với mỗi lượt mua, lấy (giá cao nhất của cùng `article_id` − giá đã mua) / giá cao nhất. Tính giá cao nhất đến hết ngày chốt, rồi lấy trung bình các tỷ lệ theo khách | Nếu giá cao nhất của món đến ngày chốt là 100 và khách mua hai lượt với giá 100 và 80, hai mức chênh là 0% và 20%, trung bình 10% | So với giá cao nhất từng thấy của cùng món để mô tả mức giá khách đã trả. Kết quả 10% nghĩa là khách trả thấp hơn mốc này trung bình 10%. |
+
+M1 ghi tỷ lệ dự đoán kênh đúng 75,8% khi đếm ngày mua và 74,2% khi đếm món. Cần đối chiếu kỳ đánh giá và cách xử lý ngày mua ở cả hai kênh.
 
 ### 3. Khi hai giá trị đứng đầu có số lần bằng nhau
 
-| Cột | Nếu bằng nhau thì chọn | Ví dụ |
-|---|---|---|
-| Nhóm hàng, màu, loại món | Giá trị được mua nhiều hơn trên toàn bộ khách trong kỳ | Khách mua đen và trắng mỗi màu 3 lượt. Nếu toàn bộ khách mua đen nhiều hơn trắng, ghi đen. |
-| Kênh hay dùng | Kênh khách dùng vào ngày mua cuối. Nếu hôm đó mua cả hai kênh, ghi online. | Số ngày mua hai kênh bằng nhau. Ngày cuối chỉ mua ở cửa hàng thì ghi cửa hàng. |
-| Mức giá | Mức giá thấp hơn | Có 3 lượt giá thấp và 3 lượt giá vừa thì ghi `low`. |
+| Cột | Nếu bằng nhau thì chọn | Ví dụ | Lý do và tác dụng |
+| --- | --- | --- | --- |
+| Nhóm hàng, màu, loại món | Giá trị được mua nhiều hơn trên toàn bộ khách trong kỳ | Khách mua đen và trắng mỗi màu 3 lượt. Nếu toàn bộ khách mua đen nhiều hơn trắng, ghi đen. | Dùng độ phổ biến chung để chọn nhãn đứng đầu khi số lượt cá nhân bằng nhau. Hồ sơ vẫn giữ tỷ trọng đen 50% và trắng 50% để thể hiện hai màu ngang nhau. |
+| Kênh hay dùng | Kênh khách dùng vào ngày mua cuối. Nếu hôm đó mua cả hai kênh, ghi online. | Số ngày mua hai kênh bằng nhau. Ngày cuối chỉ mua ở cửa hàng thì ghi cửa hàng. | Dùng ngày mua cuối để ghi một kênh khi số ngày mua hòa. Hồ sơ vẫn giữ số ngày mua ở từng kênh để người đọc thấy mức sử dụng ngang nhau. |
+| Mức giá | Đề xuất ghi `mixed` nếu hai hoặc ba mức đứng đầu có cùng số lượt. Nhóm chưa chốt. | 3 lượt giá thấp và 3 lượt giá vừa thì `price_band = mixed`, còn `price_level = 1,5`. | Nhãn `mixed` cho biết khách có nhiều mức giá cùng đứng đầu. `price_level = 1,5` vẫn cho biết mức trung bình nằm giữa thấp và vừa. |
 
 M1 ghi mức cải thiện 0,7–0,8 điểm phần trăm so với chọn theo chữ cái, 0,4–1,2 điểm so với chọn theo lần mua gần nhất, và 0,3–0,7 điểm so với luôn chọn online khi hòa kênh. Cần đối chiếu phép thử gốc để xác nhận cách chấm.
 
 ### 4. Nhìn lại bao xa
 
-| Cột | Dùng lịch sử nào? | Vì sao |
-|---|---|---|
-| Sở thích sản phẩm, mức giá và kênh mua | Toàn bộ lịch sử đến hết ngày chốt. | Thử nghiệm gợi ý sản phẩm của Huy ghi nhận tỷ lệ gợi ý trúng thấp hơn 0,2–0,9 điểm phần trăm khi chỉ dùng 90–365 ngày gần nhất. |
-| Số ngày mua | Dùng 365 ngày làm cột chính. Giữ 180 ngày và toàn bộ lịch sử để so sánh. | So với 180 ngày, dùng 365 ngày chọn được thêm 8–14 khách thực sự mua trong 28 ngày tới trên mỗi 1.000 khách được chọn. Kết quả cùng hướng ở cả bốn ngày chốt. |
+| Cột | Dùng lịch sử nào? | Lý do và tác dụng |
+| --- | --- | --- |
+| Sở thích sản phẩm, mức giá và kênh mua | Toàn bộ lịch sử đến hết ngày chốt. | Giữ thông tin về thói quen dài hạn, kể cả với khách lâu rồi chưa mua. Trong phép thử của Huy, chỉ dùng 90–365 ngày gần nhất cho tỷ lệ gợi ý trúng thấp hơn 0,2–0,9 điểm phần trăm. |
+| Số ngày mua | Dùng 365 ngày làm cột chính. Giữ 180 ngày và toàn bộ lịch sử để so sánh. | Tách khách còn mua gần đây khỏi khách có cùng tổng số ngày mua nhưng đã lâu không mua. So với 180 ngày, dùng 365 ngày chọn thêm 8–14 khách mua trong 28 ngày tới trên mỗi 1.000 khách được chọn, ở cả bốn ngày chốt. |
 
 ### 5. Khi nào ghi 0, khi nào để trống
 
 Ví dụ, khách chỉ mua ở cửa hàng có `online_share = 0`. Khách chưa từng mua có `online_share = NULL` vì chưa có ngày mua nào để tính tỷ lệ. Số khách trong bảng tính tại ngày chốt 28/7/2020.
 
-| Khách | Số khách | Ghi thế nào |
-|---|---|---|
-| Chưa mua lần nào | 52.577 | `is_cold_start = true`, các cột đếm bằng 0, các cột khác để trống. Riêng `age` có thì vẫn ghi |
-| Từng mua, nhưng không mua trong 365 ngày cuối | 336.100 | `is_cold_start = false`, `purchase_days_365d = 0`. Sở thích và ngày mua cuối vẫn ghi |
-| Mới có 1 hoặc 2 ngày mua | 617.078 | Để trống `median_gap_days` vì chưa có hai khoảng cách giữa các ngày mua. Ví dụ, mua ngày 1 và ngày 5 chỉ có một khoảng là 4 ngày. Ghi rõ cửa sổ dùng để đếm ba ngày mua trong từ điển cột. Các cột khác vẫn ghi |
-| Chỉ mua món có nhóm hàng ghi `Unknown` | 2.899 | Để trống cột nhóm hàng. `purchase_count` vẫn lớn hơn 0 |
-| Chỉ mua ở cửa hàng | 247.584 | `online_share = 0`, không để trống |
+| Khách | Số khách | Ghi thế nào | Đọc hồ sơ thế nào? |
+|---|---|---| --- |
+| Chưa mua lần nào | 52.577 | `is_cold_start = true`, các cột đếm bằng 0, các cột khác để trống. Riêng `age` có thì vẫn ghi | Đã có mã khách, sở thích mua hàng chưa quan sát được. |
+| Từng mua, nhưng không mua trong 365 ngày cuối | 336.100 | `is_cold_start = false`, `purchase_days_365d = 0`. Sở thích và ngày mua cuối vẫn ghi | Khách có lịch sử mua, nhưng không hoạt động trong năm gần nhất. |
+| Mới có 1 hoặc 2 ngày mua | 617.078 | Để trống `median_gap_days` vì chưa có hai khoảng cách giữa các ngày mua. Ví dụ, mua ngày 1 và ngày 5 chỉ có một khoảng là 4 ngày. Ghi rõ cửa sổ dùng để đếm ba ngày mua trong từ điển cột. Các cột khác vẫn ghi | Có thể biết khách đã mua ngày nào, còn nhịp mua cần thêm dữ liệu. |
+| Chỉ mua món có nhóm hàng ghi `Unknown` | 2.899 | Để trống cột nhóm hàng. `purchase_count` vẫn lớn hơn 0 | Khách có mua hàng, nhưng nhóm hàng của các món đã mua chưa xác định được. |
+| Chỉ mua ở cửa hàng | 247.584 | `online_share = 0`, không để trống | Khách đã mua và toàn bộ ngày mua quan sát được đều ở cửa hàng. |
 
 Khách mới có 1 đến 4 lượt (452.309 khách) vẫn có hồ sơ. Ví dụ, tỷ trọng màu đen 100% có thể đến từ 1 lượt hoặc 20 lượt. Dùng `purchase_count` để biết mỗi hồ sơ dựa trên bao nhiêu lượt.
 
 ### 6. Ghép và gửi bảng
 
-| Việc | Quy ước | Vì sao |
-|---|---|---|
-| Cột có ở cả ba bảng | Chỉ `customer_id` và `cutoff_date` | Ví dụ, ghép ba dòng của khách A có `cutoff_date = 2020-07-28` thành một dòng hồ sơ. Dòng ngày 25/8 thuộc bản hồ sơ khác |
-| Cột nhiều người cần | Chỉ một người tạo. Huy: `is_cold_start`, `purchase_count`. Duy: `purchase_days_all`. Phát: `store_days`, `online_days`, `age` | Ghép không bị trùng cột, và cột sai thì biết hỏi ai |
-| Gửi file | Mỗi bảng một file Parquet, để trong `data/`, gửi qua thư mục riêng của nhóm. Không đưa lên Git | Repo công khai, H&M không cho phát lại dữ liệu |
+| Việc | Quy ước | Lý do và tác dụng |
+| --- | --- | --- |
+| Cột có ở cả ba bảng | Chỉ `customer_id` và `cutoff_date` | Ghép đúng ba phần của cùng một khách tại cùng ngày chốt. Ví dụ, hồ sơ 28/7 và 25/8 là hai bản khác nhau. |
+| Cột nhiều người cần | Chỉ một người tạo. Huy: `is_cold_start`, `purchase_count`. Duy: `purchase_days_all`. Phát: `store_days`, `online_days`, `age` | Mỗi cột có một nguồn duy nhất để ghép bảng và đối chiếu nếu số liệu lệch. |
+| Gửi file | Mỗi bảng một file Parquet, để trong `data/`, gửi qua thư mục riêng của nhóm. Không đưa lên Git | Dùng Parquet để Phát đọc và ghép ba bảng bằng Spark. Lưu trong thư mục riêng của nhóm để giữ dữ liệu khách ngoài repo công khai. |
 
 **Đã tham khảo:** lời giải của 18 đội trong 25 hạng đầu [cuộc thi H&M trên Kaggle](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/leaderboard). Chỗ nào họ làm khác thì nhóm thử lại trên dữ liệu của mình, không chép theo. Bài nên đọc: [hạng 1](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/senkin13-30crmnsia-1st-place-solution) về nhiều khoảng thời gian, [hạng 5](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/hao-5th-place-solution) về lỗi nhìn trước tương lai, [hạng 6](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/hard2rec-6th-place-solution) về giá giảm, [hạng 17](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/apolo-17th-place-solution) về tỷ trọng.
 
 ## Năm phép kiểm tra cho mỗi bảng
+
+Ba phép đầu kiểm tra hồ sơ đúng khách, đúng dữ liệu và đúng ngày chốt. Hai phép sau cho biết hồ sơ thay đổi thế nào giữa các kỳ và khách khác nhau ra sao ở từng cột.
 
 1. **Đủ dòng:** 1.371.980 dòng, mỗi khách đúng một dòng.
 2. **Khách chưa có lịch sử:** 52.577 dòng, cột đếm bằng 0, cột sở thích đều trống.
