@@ -23,7 +23,7 @@ Giao dịch trải từ **20/09/2018 đến 22/09/2020**. Kiểu cột bên dư�
 |---|---|---|
 | `transactions` | Duy | Mô tả 5 cột, nguồn xác nhận kênh bán, giá và cách ghi nhận hàng trả lại. Phân tích mua lặp, ngày cao điểm và nhịp mua lại ([PR 8](https://github.com/duy321111/hm-preference-profiling/pull/8)). |
 | `customers` | Huy | Mô tả ý nghĩa, giá trị và nguồn của 7 cột. Phân tích hai điểm lạ: `FN` và `Active` trống khoảng 2/3, và một mã bưu chính đông bất thường ([PR 9](https://github.com/duy321111/hm-preference-profiling/pull/9)). |
-| `articles` | Phát | **Mô tả:** _Phát bổ sung._ <br> **Phân tích:** _Phát bổ sung._ |
+| `articles` | Phát | **Mô tả:** Ý nghĩa 25 cột sản phẩm, mã mặt hàng, mã mẫu và các thuộc tính loại hàng, nhóm hàng, màu, họa tiết, bộ phận và mô tả sản phẩm. <br> **Phân tích:** Giá nằm dưới 1 và phép thử nhân 590; một mã hàng có nhiều mức giá; nhóm `garment_group_name = Unknown` và khả năng gợi ý nhóm từ các biến thể cùng `product_code`. Giữ giá gốc, chưa coi giá thấp hơn mức cao nhất là giảm giá và không tự điền lại nhóm `Unknown` ([notebook của Phát](https://github.com/duy321111/hm-preference-profiling/blob/phat/notebooks/eda_trdphat.ipynb)). |
 
 Cả nhóm dùng chung schema và khóa nối. Khi phân tích giao dịch theo nhóm hàng hoặc nhóm khách, nối các bảng cần thiết theo phần [cách nối bảng](#cách-nối-bảng). Chi tiết nằm trong [kế hoạch M1](../ke-hoach/2026-12-22/README.md).
 
