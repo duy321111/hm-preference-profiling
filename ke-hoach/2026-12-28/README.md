@@ -74,7 +74,7 @@ M1 ghi tỷ lệ dự đoán kênh đúng 75,8% khi đếm ngày mua và 74,2% k
 | --- | --- | --- | --- |
 | Nhóm hàng, màu, loại món | Giá trị được mua nhiều hơn trên toàn bộ khách trong kỳ | Khách mua đen và trắng mỗi màu 3 lượt. Nếu toàn bộ khách mua đen nhiều hơn trắng, ghi đen. | Dùng độ phổ biến chung để chọn nhãn đứng đầu khi số lượt cá nhân bằng nhau. Hồ sơ vẫn giữ tỷ trọng đen 50% và trắng 50% để thể hiện hai màu ngang nhau. |
 | Kênh hay dùng | Kênh khách dùng vào ngày mua cuối. Nếu hôm đó mua cả hai kênh, ghi online. | Số ngày mua hai kênh bằng nhau. Ngày cuối chỉ mua ở cửa hàng thì ghi cửa hàng. | Dùng ngày mua cuối để ghi một kênh khi số ngày mua hòa. Hồ sơ vẫn giữ số ngày mua ở từng kênh để người đọc thấy mức sử dụng ngang nhau. |
-| Mức giá | Đề xuất ghi `mixed` nếu hai hoặc ba mức đứng đầu có cùng số lượt. Nhóm chưa chốt. | 3 lượt giá thấp và 3 lượt giá vừa thì `price_band = mixed`, còn `price_level = 1,5`. | Nhãn `mixed` cho biết khách có nhiều mức giá cùng đứng đầu. `price_level = 1,5` vẫn cho biết mức trung bình nằm giữa thấp và vừa. |
+| Mức giá | Ghi `mixed` nếu hai hoặc ba mức đứng đầu có cùng số lượt. Có 173.786 khách như vậy, 13,2% số khách đã mua. | 3 lượt giá thấp và 3 lượt giá vừa thì `price_band = mixed`, còn `price_level = 1,5`. | Nhãn `mixed` cho biết khách có nhiều mức giá cùng đứng đầu. `price_level = 1,5` vẫn cho biết mức trung bình nằm giữa thấp và vừa. |
 
 M1 ghi mức cải thiện 0,7–0,8 điểm phần trăm so với chọn theo chữ cái, 0,4–1,2 điểm so với chọn theo lần mua gần nhất, và 0,3–0,7 điểm so với luôn chọn online khi hòa kênh. Cần đối chiếu phép thử gốc để xác nhận cách chấm.
 

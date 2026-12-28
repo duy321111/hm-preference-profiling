@@ -18,7 +18,8 @@ Bản nháp đã có bảng này, chỉ còn:
 - [ ] Thêm loại món (`product_type_name`), vì đề bài có nhắc
 - [ ] Giữ tỷ trọng của ba giá trị đầu, hiện mới giữ tỷ trọng của giá trị đứng đầu
 - [ ] Thêm `price_level`: trung bình các lượt mua, với `low` = 1, `mid` = 2, `high` = 3. Đề bài hỏi "price band trung bình", và số trung bình thì không cần luật chọn khi hai mức có số lượt bằng nhau
-- [ ] `price_band`: khi khách có số lượt bằng nhau ở hai mức giá thì ghi mức thấp hơn
+- [ ] `price_band`: khi hai hoặc ba mức giá đứng đầu có số lượt bằng nhau thì ghi `mixed`. Sửa cả ô tự kiểm tra, vì ô đó chỉ nhận `low`, `mid`, `high`
+- [ ] Thêm `items_purchased`: số món đã mua, đếm từng dòng giao dịch
 - [ ] Qua phép kiểm tra 1, 2, 3
 - [ ] Viết phép kiểm tra 4 thành một hàm, gửi Phát và Duy trong tối 29/12 để sáng 30/12 hai bạn dùng được ngay
 
