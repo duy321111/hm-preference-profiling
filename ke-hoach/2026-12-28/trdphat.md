@@ -11,13 +11,13 @@
 
 - [ ] `store_days`, `online_days`: số ngày mua ở mỗi kênh. Ngày mua cả hai kênh thì mỗi kênh tính một
 - [ ] `online_share` = `online_days / (online_days + store_days)`, từ 0 đến 1. Trên 0,5 nghĩa là mua online nhiều ngày hơn, khớp cách đoán kênh của M1. Nếu chia cho tổng số ngày mua thì 4.475 khách ra trên 0,5 dù online không nhiều hơn
-- [ ] `preferred_channel`: kênh có nhiều ngày mua hơn. Bằng nhau thì lấy kênh của ngày mua gần nhất
-- [ ] `last_channel`: `store`, `online` hoặc `both`. Có 6.055 khách mua cả hai kênh trong ngày cuối. Nếu khách vừa bằng nhau vừa `both` (1.198 khách) thì `preferred_channel` ghi online, như M1
-- [ ] `below_peak_share`: phần lượt mua có giá thấp hơn từ 10% trở lên so với giá cao nhất của chính món đó. Giá cao nhất chỉ lấy tới hết ngày chốt, không lấy cả 2 năm như trong EDA
+- [ ] `preferred_channel`: kênh có nhiều ngày mua hơn. Số ngày ở hai kênh bằng nhau thì lấy kênh của ngày mua gần nhất
+- [ ] `last_channel`: `store`, `online` hoặc `both`. Có 6.055 khách mua cả hai kênh trong ngày cuối. Nếu số ngày ở hai kênh bằng nhau và ngày cuối là `both` (1.198 khách) thì `preferred_channel` ghi online, như M1
+- [ ] `avg_below_peak`: mỗi lượt mua thấp hơn giá cao nhất của chính món đó bao nhiêu phần trăm, rồi lấy trung bình theo khách. Giá cao nhất chỉ lấy tới hết ngày chốt, không lấy cả 2 năm như trong EDA
 - [ ] Qua phép kiểm tra 1, 2, 3
 - [ ] Tối 29/12: ghép thử ba bảng trong `notebooks/ghep_profile.ipynb`, bắt đầu từ `customers` và lấy thêm cột `age`. Bản nháp cũng ghép, để lỗi lộ ra sớm
 
-**Vì sao không gọi là độ nhạy giá:** dữ liệu không có giá niêm yết, không ghi món nào đang khuyến mãi, cũng không biết khách xem gì mà không mua. Cột này chỉ nói khách hay mua lúc giá thấp. Từ điển cột phải ghi rõ câu đó, và ghi rằng tỷ lệ này còn tuỳ tháng: 26% số lượt trong tháng 4/2019, 58% trong tháng 12/2019.
+**Vì sao không gọi là độ nhạy giá:** dữ liệu không có giá niêm yết, không ghi món nào đang khuyến mãi, cũng không biết khách xem gì mà không mua. Cột này chỉ nói khách hay mua lúc giá thấp. Từ điển cột phải ghi rõ câu đó, và ghi rằng con số này còn tuỳ tháng: trung bình 8% trong tháng 4/2019, 25% trong tháng 8/2019.
 
 **Vì sao thêm `age`:** khách chưa mua lần nào thì 99% vẫn có tuổi, nên M3 còn có cái để dựa vào. Không lấy `FN`, `Active` và hạng hội viên, vì file không ghi các cột đó là của ngày nào.
 
@@ -29,7 +29,7 @@
 
 ## CP3. Có đáng tin không (30/12)
 
-- [ ] Phép kiểm tra 4 và 5 cho `online_share`, `preferred_channel`, `below_peak_share`
+- [ ] Phép kiểm tra 4 và 5 cho `online_share`, `preferred_channel`, `avg_below_peak`
 - [ ] Bỏ khoảng 20/3 đến 5/5 ở cả hai kỳ rồi so lại. Xem hai điều: số khách đổi kênh có giảm không, và họ đổi sang kênh nào
 - [ ] Mở pull request trước 18 giờ, nhờ Duy review
 

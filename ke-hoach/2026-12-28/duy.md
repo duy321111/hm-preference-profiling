@@ -9,7 +9,7 @@
 
 ## CP2. Bảng riêng (29/12)
 
-- [ ] `purchase_days_180d` và `purchase_days_all`: số ngày mua trong 180 ngày gần nhất và trong toàn bộ lịch sử. Giữ cả hai, M3 mới chọn
+- [ ] `purchase_days_365d`, `purchase_days_180d` và `purchase_days_all`: số ngày mua trong 365 ngày gần nhất, 180 ngày gần nhất và toàn bộ lịch sử. Cột 365 ngày là cột chính, hai cột kia để so
 - [ ] `last_purchase_date`, `days_since_last`: ngày mua cuối và số ngày từ đó tới ngày chốt
 - [ ] `median_gap_days`: khoảng cách giữa hai lần mua. Khách mua dưới 3 ngày thì để trống
 - [ ] Mùa và ngày trong tuần khách mua nhiều nhất, chỉ tính trên 365 ngày cuối. Tính trên toàn bộ lịch sử thì tháng 8 mới có mặt một lần, còn tháng 10 đến tháng 7 có mặt hai lần
@@ -28,4 +28,4 @@
 - [ ] Gộp phần định nghĩa cột trong ba notebook thành `docs/data_dictionary.md`: tên, định nghĩa, cấp khách hàng, lấy từ bảng và cột nào
 - [ ] Giảng lại phần "ở đâu" của Phát
 
-**Chỉ làm khi còn giờ, không kịp thì để M4:** làm lại bằng PySpark hai phép thử lúc review M1 mới tính bằng DuckDB, gồm 180 ngày so với toàn bộ lịch sử, và chia khách thành 9 ô theo thói quen mua ([mục 5 bản khảo sát](../../docs/landscape_review.md#5-vì-sao-chọn-vậy)).
+**Chỉ làm khi còn giờ, không kịp thì để M4:** làm lại bằng PySpark hai phép thử lúc review M1 mới tính bằng DuckDB, gồm so 180 ngày, 365 ngày và toàn bộ lịch sử, và chia khách thành 9 ô theo thói quen mua ([mục 5 bản khảo sát](../../docs/landscape_review.md#5-vì-sao-chọn-vậy)).
