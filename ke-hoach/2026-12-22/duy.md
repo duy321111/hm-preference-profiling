@@ -7,23 +7,25 @@ Xong việc nào đánh dấu `[x]` việc đó. Cách làm chi tiết ở [chun
 ## CP1. Local DB (14:15)
 
 - [x] Viết script nạp dữ liệu `src/ingest_duckdb.py`
-- [ ] Nạp đủ 31.788.324 giao dịch bằng bản mới nhất
-- [ ] Viết SQL cho 6 phép kiểm tra trong `notebooks/eda_duy.ipynb`
-- [ ] Gửi số vào nhóm, khớp với hai người kia
-- [ ] Sửa `pyproject.toml`: thêm `duckdb`, bỏ ký tự BOM ở đầu file. Mở pull request để Huy review
+- [x] Nạp đủ 31.788.324 giao dịch bằng bản mới nhất
+- [x] Viết SQL cho 6 phép kiểm tra trong `notebooks/eda_duy.ipynb`
+- [x] Gửi số vào nhóm, khớp với hai người kia
+- [x] Sửa `pyproject.toml`: thêm `duckdb`, bỏ ký tự BOM ở đầu file. Mở pull request để Huy review
 
 ## CP2. Cụm Spark (15:00)
 
-- [ ] Chạy được một câu SQL trên Spark, ra cùng số với DuckDB
-- [ ] Nói được master, worker và executor khác nhau thế nào
+- [x] Chạy được một câu SQL trên Spark, ra cùng số với DuckDB
+- [x] Nói được master, worker và executor khác nhau thế nào
+
+Cụm local ghi nhận 2 worker ALIVE. Cả Spark và DuckDB đều đếm được 9.408.462 dòng cửa hàng (kênh 1) và 22.379.862 dòng online (kênh 2), tổng 31.788.324 dòng.
 
 ## CP3. Soi bảng transactions (16:45)
 
 Chọn **2 trong 3** điểm, trong đó phải có điểm đầu tiên. Mỗi điểm đi đủ 5 bước:
 
-- [ ] **Dòng giống hệt nhau cả 5 cột.** Nhập trùng, hay khách mua nhiều cái? Gợi ý: so online với cửa hàng, so món có cỡ (Trousers) với món không có cỡ (Bag).
-- [ ] **Ngày bán nhiều nhất.** Là ngày nào, hơn hôm trước bao nhiêu? Giá hôm đó có thấp hơn bình thường không?
-- [ ] **Những ngày cửa hàng không bán gì.** Từ ngày nào đến ngày nào? Thiếu dữ liệu hay đóng cửa?
+- [x] **Dòng giống hệt nhau cả 5 cột.** Nhập trùng, hay khách mua nhiều cái? Gợi ý: so online với cửa hàng, so món có cỡ (Trousers) với món không có cỡ (Bag).
+- [x] **Ngày bán nhiều nhất.** Là ngày nào, hơn hôm trước bao nhiêu? Giá hôm đó có thấp hơn bình thường không?
+- [ ] **Những ngày cửa hàng không bán gì.** Phương án thứ ba, không chọn cho notebook CP3.
 
 **Xong khi:** notebook chạy từ đầu đến cuối không lỗi, và bạn giải thích được 2 điểm lạ mà không nhìn màn hình.
 
