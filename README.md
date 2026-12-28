@@ -32,7 +32,7 @@ Mỗi người phụ trách một câu hỏi: Huy làm NBP, Phát làm NBC, Duy 
 |---|---|---|---|
 | Landscape Review & khảo sát hướng tiếp cận | M1 | Cả nhóm | Xong: [landscape_review.md](docs/landscape_review.md) |
 | Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | Duy: giao dịch. Huy: khách hàng, NBP. Phát: sản phẩm, giá, kênh | Đã vào `main`: [eda_duy](notebooks/eda_duy.ipynb), [eda_huy](notebooks/eda_huy.ipynb), [eda_trdphat](notebooks/eda_trdphat.ipynb), [eda_nbp_huy](notebooks/eda_nbp_huy.ipynb), [kiem_chung_nbp_huy](notebooks/kiem_chung_nbp_huy.ipynb). Còn thiếu notebook về kênh |
-| Định nghĩa thuộc tính & build bảng Preference Profile (PySpark) | M2 | | Chưa phân công |
+| Định nghĩa thuộc tính & build bảng Preference Profile (PySpark) | M2 | Huy: cái gì, giá nào. Phát: ở đâu, độ nhạy giá. Duy: khi nào, từ điển cột | Đang làm: [kế hoạch 28/12](ke-hoach/2026-12-28/README.md) |
 | Viết Use Case Spec cho NBP / NBC / NBT | M3 | | Chưa phân công |
 | Xây dựng Baseline (Most-Popular) & Prototype | M4 | | Chưa phân công |
 | Đánh giá định lượng, kiểm định & phân tích lỗi | M4 | | Chưa phân công |
