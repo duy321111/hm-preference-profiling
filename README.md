@@ -18,7 +18,7 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 | Cột mốc | Tuần | Mục tiêu & Đầu ra chính |
 |---|---|---|
-| **M1 — Khám phá** | 1 | Landscape review (≥5 hướng tiếp cận + trade-off, ≥2 tài liệu tham khảo) |
+| **M1 — Khám phá** | 1 | [Landscape review](docs/landscape_review.md) (≥5 hướng tiếp cận + trade-off, ≥2 tài liệu tham khảo) |
 | **M2 — Preference Profiling** | 2 | Bảng preference profile (1 dòng/khách) + data dictionary + kiểm tra tính ổn định |
 | **M3 — NBP / NBC / NBT Spec** | 3 | Use case spec cho 3 chiều (input, output, metric) và chọn use case prototype |
 | **M4 — Prototype & Đánh giá** | 4–5 | Baseline Most-Popular + Prototype trên profile + bảng so sánh & phân tích lỗi |
@@ -26,10 +26,12 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 ## Bảng phân công công việc
 
+Mỗi người phụ trách một câu hỏi: Bùi Gia Huy làm NBP, Trương Đức Phát làm NBC, Nguyễn Trung Duy làm NBT.
+
 | Hạng mục / Công việc | Cột mốc | Phụ trách | Trạng thái |
 |---|---|---|---|
-| Landscape Review & khảo sát hướng tiếp cận | M1 | | Chưa phân công |
-| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | | Chưa phân công |
+| Landscape Review & khảo sát hướng tiếp cận | M1 | Cả nhóm | Xong: [landscape_review.md](docs/landscape_review.md) |
+| Tải dữ liệu H&M, tạo sample & EDA sơ bộ | M1–M2 | Duy: giao dịch. Huy: khách hàng, NBP. Phát: sản phẩm, giá, kênh | Đang gộp. Đã vào `main`: [eda_duy](notebooks/eda_duy.ipynb) |
 | Định nghĩa thuộc tính & build bảng Preference Profile (PySpark) | M2 | | Chưa phân công |
 | Viết Use Case Spec cho NBP / NBC / NBT | M3 | | Chưa phân công |
 | Xây dựng Baseline (Most-Popular) & Prototype | M4 | | Chưa phân công |
@@ -38,8 +40,8 @@ Cá nhân hoá không bắt đầu từ model, mà bắt đầu từ **hiểu kh
 
 ## Cấu trúc thư mục
 
-- `docs/` — Tài liệu tổng quan bài toán ([problem_overview.md](docs/problem_overview.md)), thiết kế và đánh giá
-- `notebooks/` — Notebook khám phá dữ liệu (EDA) và thử nghiệm
+- `docs/` — Đề bài ([project2.md](docs/project2.md)), tổng quan bài toán ([problem_overview.md](docs/problem_overview.md)), kết quả M1 ([landscape_review.md](docs/landscape_review.md))
+- `notebooks/` — Notebook khám phá dữ liệu (EDA) và thử nghiệm. Số liệu của M1 ở [m1_bang_chung.ipynb](notebooks/m1_bang_chung.ipynb)
 - `src/` — Mã nguồn PySpark xử lý dữ liệu và mô hình ([check_spark.py](src/check_spark.py))
 - `sample_data/` — Dữ liệu mẫu nhỏ để chạy thử nhanh (không đưa file raw 31.7M dòng lên Git)
 - `pyproject.toml` — Khai báo thông tin dự án và các thư viện phụ thuộc
