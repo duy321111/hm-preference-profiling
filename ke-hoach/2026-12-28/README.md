@@ -36,10 +36,15 @@ CP1 thống nhất cách đọc và tính hồ sơ. CP2–CP3 tạo bảng và k
 
 ## Quy ước (đề xuất, chốt ở CP1)
 
-Ba người phải làm giống nhau ở những chỗ dưới đây thì ba bảng mới ghép được. Hai từ dùng suốt phần này:
+Cả nhóm dùng chung các định nghĩa dưới đây để tính và ghép hồ sơ.
 
-- **Lượt mua:** một khách mua một mã món trong một ngày. Mua 3 áo cùng mã và 1 quần khác mã trong một ngày tính là 2 lượt mua và 1 ngày mua.
-- **Ngày mua:** một ngày khách có mua hàng, dù mua bao nhiêu món.
+| Mục | Cách tính hoặc cách dùng | Tác dụng trong hồ sơ | Ví dụ |
+|---|---|---|---|
+| Số món (`items_purchased`) | Đếm từng dòng giao dịch của khách. | Cho biết khách đã mua bao nhiêu món. | Mua 3 áo cùng mã và 1 quần khác mã trong một ngày tính **4 món**. |
+| Lượt mua (`purchase_count`) | Một khách mua nhiều món cùng mã trong cùng ngày thì tính chung 1 lượt. Nếu khách mua lại mã đó vào ngày khác thì tính thêm 1 lượt. | Cho biết khách chọn một mã vào bao nhiêu ngày, cộng lại trên tất cả các mã. | Cùng ví dụ trên tính **2 lượt**, một lượt cho mã áo và một lượt cho mã quần. |
+| Ngày mua | Đếm số ngày khác nhau mà khách có mua hàng. | Cho biết khách mua vào bao nhiêu ngày, dùng để mô tả tần suất mua. | Cùng ví dụ trên tính **1 ngày mua**. |
+| Xem khách hay mua bao nhiêu chiếc | Lấy số món trừ số lượt để đếm số chiếc mua thêm. Lấy số món chia số lượt để biết trung bình mỗi lượt mua mấy chiếc. Khách chưa mua thì để trống kết quả phép chia. | Biết khách thường lấy một chiếc hay lấy nhiều chiếc cùng mã trong ngày. | Mua 3 áo cùng mã và 1 quần trong một ngày là 4 món, 2 lượt. Khách lấy thêm 2 áo ngoài chiếc đầu tiên và mua trung bình 2 món mỗi lượt. |
+| Thử chia nhóm khách | Xem khách mua mấy chiếc mỗi lượt và mua trong bao nhiêu ngày. Sau khi xem số liệu, nhóm chọn mức nào thì gọi là mua nhiều. | Thấy hai khách mua cùng số món nhưng cách mua khác nhau. | A mua 6 áo cùng mã trong một ngày, tức 6 chiếc một lượt. B mua mỗi ngày 1 áo cùng mã trong 6 ngày, tức 1 chiếc mỗi lượt. |
 
 ### 1. Danh sách khách và dữ liệu đầu vào
 
@@ -99,7 +104,7 @@ Khách mới có 1 đến 4 lượt (452.309 khách) vẫn có hồ sơ. Ví d�
 | Việc | Quy ước | Lý do và tác dụng |
 | --- | --- | --- |
 | Cột có ở cả ba bảng | Chỉ `customer_id` và `cutoff_date` | Ghép đúng ba phần của cùng một khách tại cùng ngày chốt. Ví dụ, hồ sơ 28/7 và 25/8 là hai bản khác nhau. |
-| Cột nhiều người cần | Chỉ một người tạo. Huy: `is_cold_start`, `purchase_count`. Duy: `purchase_days_all`. Phát: `store_days`, `online_days`, `age` | Mỗi cột có một nguồn duy nhất để ghép bảng và đối chiếu nếu số liệu lệch. |
+| Cột nhiều người cần | Chỉ một người tạo. Huy: `is_cold_start`, `items_purchased`, `purchase_count`. Duy: `purchase_days_all`. Phát: `store_days`, `online_days`, `age` | Mỗi cột có một nguồn duy nhất để ghép bảng và đối chiếu nếu số liệu lệch. |
 | Gửi file | Mỗi bảng một file Parquet, để trong `data/`, gửi qua thư mục riêng của nhóm. Không đưa lên Git | Dùng Parquet để Phát đọc và ghép ba bảng bằng Spark. Lưu trong thư mục riêng của nhóm để giữ dữ liệu khách ngoài repo công khai. |
 
 **Đã tham khảo:** lời giải của 18 đội trong 25 hạng đầu [cuộc thi H&M trên Kaggle](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/leaderboard). Chỗ nào họ làm khác thì nhóm thử lại trên dữ liệu của mình, không chép theo. Bài nên đọc: [hạng 1](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/senkin13-30crmnsia-1st-place-solution) về nhiều khoảng thời gian, [hạng 5](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/hao-5th-place-solution) về lỗi nhìn trước tương lai, [hạng 6](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/hard2rec-6th-place-solution) về giá giảm, [hạng 17](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/writeups/apolo-17th-place-solution) về tỷ trọng.
