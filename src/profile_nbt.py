@@ -15,8 +15,8 @@ def build_profile(customers, transactions, cutoff="2020-07-28"):
     """365/180 day windows include cutoff and the preceding 364/179 days.
 
     Median gaps use all observed purchase days, with at least three days.
-    Seasonal/weekday modes use 365 days. Ties: population day frequency,
-    then numeric label (Monday=1; DJF=1, MAM=2, JJA=3, SON=4).
+    Calendar-quarter/weekday modes use 365 days. Ties: population day frequency,
+    then numeric label (Monday=1; Q1=Jan-Mar, Q2=Apr-Jun, Q3=Jul-Sep, Q4=Oct-Dec).
     """
     cutoff = date.fromisoformat(str(cutoff))
     end = F.lit(cutoff)
@@ -46,7 +46,7 @@ def build_profile(customers, transactions, cutoff="2020-07-28"):
     recent = days.where(F.col("t_dat") >= F.date_sub(end, 364)).withColumn(
         "weekday", F.pmod(F.dayofweek("t_dat") + F.lit(5), F.lit(7)) + F.lit(1)
     ).withColumn(
-        "season", (F.floor(F.pmod(F.month("t_dat"), F.lit(12)) / F.lit(3)) + F.lit(1)).cast("int")
+        "quarter", F.quarter("t_dat")
     )
 
     def mode(label):
@@ -58,7 +58,7 @@ def build_profile(customers, transactions, cutoff="2020-07-28"):
         )
 
     result = universe.join(counts, "customer_id", "left")
-    for label in ("weekday", "season"):
+    for label in ("weekday", "quarter"):
         result = result.join(mode(label), "customer_id", "left").withColumn(
             f"preferred_{label}_share", F.col(f"_{label}_days") / F.col("purchase_days_365d")
         ).drop(f"_{label}_days")
@@ -85,13 +85,13 @@ def validate_profile(profile, customers, expected_customers=None, expected_cold=
         OR (purchase_days_all >= 3 AND (median_gap_days IS NULL OR median_gap_days <= 0))
         OR (purchase_days_all = 0 AND (last_purchase_date IS NOT NULL OR days_since_last IS NOT NULL))
         OR (purchase_days_all > 0 AND (last_purchase_date IS NULL OR days_since_last IS NULL))
-        OR (purchase_days_365d = 0 AND (preferred_weekday IS NOT NULL OR preferred_season IS NOT NULL
-            OR preferred_weekday_share IS NOT NULL OR preferred_season_share IS NOT NULL))
-        OR (purchase_days_365d > 0 AND (preferred_weekday IS NULL OR preferred_season IS NULL
-            OR preferred_weekday_share IS NULL OR preferred_season_share IS NULL
-            OR preferred_weekday NOT BETWEEN 1 AND 7 OR preferred_season NOT BETWEEN 1 AND 4
+        OR (purchase_days_365d = 0 AND (preferred_weekday IS NOT NULL OR preferred_quarter IS NOT NULL
+            OR preferred_weekday_share IS NOT NULL OR preferred_quarter_share IS NOT NULL))
+        OR (purchase_days_365d > 0 AND (preferred_weekday IS NULL OR preferred_quarter IS NULL
+            OR preferred_weekday_share IS NULL OR preferred_quarter_share IS NULL
+            OR preferred_weekday NOT BETWEEN 1 AND 7 OR preferred_quarter NOT BETWEEN 1 AND 4
             OR preferred_weekday_share <= 0 OR preferred_weekday_share > 1
-            OR preferred_season_share <= 0 OR preferred_season_share > 1))
+            OR preferred_quarter_share <= 0 OR preferred_quarter_share > 1))
     """).limit(1).count()
     if invalid:
         raise ValueError("Invalid timing profile values")
@@ -104,7 +104,7 @@ def validate_profile(profile, customers, expected_customers=None, expected_cold=
 def describe_profile(profile):
     """Small aggregate report; never export individual customer identifiers."""
     numeric = ["purchase_days_all", "purchase_days_365d", "purchase_days_180d", "days_since_last", "median_gap_days",
-               "preferred_weekday_share", "preferred_season_share"]
+               "preferred_weekday_share", "preferred_quarter_share"]
     aggregates = [F.count("*").alias("customers"),
                   F.max("last_purchase_date").alias("latest_purchase_date"),
                   F.sum(F.when((F.col("purchase_days_all") > 0) & (F.col("purchase_days_365d") == 0), 1).otherwise(0)).alias("inactive_365d"),
@@ -114,7 +114,7 @@ def describe_profile(profile):
                            F.expr(f"percentile_approx({col}, array(0.1, 0.5, 0.9), 10000)").alias(f"{col}_p10_p50_p90")])
     result = profile.agg(*aggregates).first().asDict()
     result["labels"] = {}
-    for col in ("preferred_weekday", "preferred_season"):
+    for col in ("preferred_weekday", "preferred_quarter"):
         result["labels"][col] = [r.asDict() for r in profile.groupBy(col).count().orderBy(F.col(col).asc_nulls_first()).collect()]
     return result
 
@@ -146,7 +146,7 @@ def main():
         print(validate_profile(saved, customers, args.expected_customers, args.expected_cold), flush=True)
         if args.report:
             report = {"input": args.input, "output": args.output, "cutoff": str(args.cutoff),
-                      "spark_version": spark.version, **describe_profile(profile)}
+                      "spark_version": spark.version, "calendar_basis": "calendar_quarter", **describe_profile(profile)}
             with Path(args.report).open("x", encoding="utf-8") as stream:
                 json.dump(report, stream, ensure_ascii=False, indent=2, default=str)
         print(f"PROFILE_NBT_COMPLETED: {args.output}", flush=True)
