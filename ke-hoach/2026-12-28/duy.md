@@ -9,13 +9,11 @@
 
 ## CP2. Bảng riêng (29/12)
 
-- [x] `purchase_days_365d`, `purchase_days_180d` và `purchase_days_all`: số ngày mua trong 365 ngày gần nhất, 180 ngày gần nhất và toàn bộ lịch sử. Cột 365 ngày là cột chính, hai cột kia để so
-- [x] `last_purchase_date`, `days_since_last`: ngày mua cuối và số ngày từ đó tới ngày chốt
-- [x] `median_gap_days`: khoảng cách giữa hai lần mua. Khách mua dưới 3 ngày thì để trống
-- [x] Mùa và ngày trong tuần khách mua nhiều nhất, chỉ tính trên 365 ngày cuối. Tính trên toàn bộ lịch sử thì tháng 8 mới có mặt một lần, còn tháng 10 đến tháng 7 có mặt hai lần
-- [x] Qua phép kiểm tra 1, 2, 3
-
-Đã dựng bằng `src/profile_nbt.py` trên Silver đầy đủ với Spark 3.5.7, ngày chốt 28/7/2020: **1.371.980 dòng, mỗi khách đúng một dòng, 52.577 khách chưa mua**. Kiểm tra trước và sau khi ghi Parquet đều đạt. Trung vị khoảng cách dùng toàn bộ lịch sử đến ngày chốt, cần ít nhất ba ngày mua. Quy ước và lệnh dựng lại: [profile_nbt.md](../../docs/profile_nbt.md). Đầu ra trên máy: `spark_output/profile_nbt_20200728/`. Mùa/thứ vẫn là thuộc tính thử nghiệm, chưa quyết định giữ/bỏ ở CP3.
+- [ ] `purchase_days_365d`, `purchase_days_180d` và `purchase_days_all`: số ngày mua trong 365 ngày gần nhất, 180 ngày gần nhất và toàn bộ lịch sử. Cột 365 ngày là cột chính, hai cột kia để so
+- [ ] `last_purchase_date`, `days_since_last`: ngày mua cuối và số ngày từ đó tới ngày chốt
+- [ ] `median_gap_days`: khoảng cách giữa hai lần mua. Khách mua dưới 3 ngày thì để trống
+- [ ] Mùa và ngày trong tuần khách mua nhiều nhất, chỉ tính trên 365 ngày cuối. Tính trên toàn bộ lịch sử thì tháng 8 mới có mặt một lần, còn tháng 10 đến tháng 7 có mặt hai lần
+- [ ] Qua phép kiểm tra 1, 2, 3
 
 ## CP3. Có đáng tin không (30/12)
 
