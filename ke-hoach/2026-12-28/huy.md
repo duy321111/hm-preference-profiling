@@ -14,22 +14,22 @@ Gợi ý: nhãn "thích nhất" và tỷ trọng là hai chuyện khác nhau. Ha
 
 Bản nháp đã có bảng này, chỉ còn:
 
-- [ ] Điền 4 ô "Nhận xét của mình"
-- [ ] Thêm loại món (`product_type_name`), vì đề bài có nhắc
-- [ ] Giữ tỷ trọng của ba giá trị đầu, hiện mới giữ tỷ trọng của giá trị đứng đầu
-- [ ] Thêm `price_level`: trung bình các lượt mua, với `low` = 1, `mid` = 2, `high` = 3. Đề bài hỏi "price band trung bình", và số trung bình thì không cần luật chọn khi hai mức có số lượt bằng nhau
-- [ ] `price_band`: khi hai hoặc ba mức giá đứng đầu có số lượt bằng nhau thì ghi `mixed`. Sửa cả ô tự kiểm tra, vì ô đó chỉ nhận `low`, `mid`, `high`
-- [ ] Thêm `items_purchased`: số món đã mua, đếm từng dòng giao dịch
-- [ ] Qua phép kiểm tra 1, 2, 3
-- [ ] Viết phép kiểm tra 4 thành một hàm, gửi Phát và Duy trong tối 29/12 để sáng 30/12 hai bạn dùng được ngay
+- [x] Điền 4 ô "Nhận xét của mình"
+- [x] Thêm loại món (`product_type_name`), vì đề bài có nhắc
+- [x] Giữ tỷ trọng của ba giá trị đầu, hiện mới giữ tỷ trọng của giá trị đứng đầu
+- [x] Thêm `price_level`: trung bình các lượt mua, với `low` = 1, `mid` = 2, `high` = 3. Đề bài hỏi "price band trung bình", và số trung bình thì không cần luật chọn khi hai mức có số lượt bằng nhau
+- [x] `price_band`: khi hai hoặc ba mức giá đứng đầu có số lượt bằng nhau thì ghi `mixed`. Sửa cả ô tự kiểm tra, vì ô đó chỉ nhận `low`, `mid`, `high`
+- [x] Thêm `items_purchased`: số món đã mua, đếm từng dòng giao dịch
+- [x] Qua phép kiểm tra 1, 2, 3. Dựng bằng job `src/profile_nbp.py`, cách chạy và kết quả ở [profile_nbp.md](../../docs/profile_nbp.md)
+- [x] Viết phép kiểm tra 4 thành một hàm, gửi Phát và Duy trong tối 29/12 để sáng 30/12 hai bạn dùng được ngay. Hàm ở [kiem_tra_on_dinh.py](../../src/kiem_tra_on_dinh.py), đưa lên ngày 30/12 cùng pull request của bảng
 
 ## CP3. Có đáng tin không (30/12)
 
-- [ ] Sửa bước 8 của bản nháp theo cách làm chung trong [README.md](README.md). Hiện hai kỳ dài lệch nhau (313 và 365 ngày), còn hàng bán chạy và mốc giá thì tính gộp cả hai kỳ. Mỗi kỳ phải tự tính của mình
-- [ ] Phép kiểm tra 4 và 5 cho nhóm hàng, nhánh hàng, màu, loại món, mức giá. Vì bảng giữ ba nhóm hàng đầu, đếm thêm trung bình còn trùng mấy nhóm
-- [ ] Đừng dẫn riêng "50,5% so với 40,4%" của `price_band`. Chỉ cần tính mốc giá theo lượt thay vì theo dòng, số 40,4% đã thành 47,3%
-- [ ] Quyết định giữ hay bỏ loại món, kèm số
-- [ ] Mở pull request chính thức trước 18 giờ, nhờ Phát review
+- [x] Sửa bước 8 của bản nháp theo cách làm chung trong [README.md](README.md). Hiện hai kỳ dài lệch nhau (313 và 365 ngày), còn hàng bán chạy và mốc giá thì tính gộp cả hai kỳ. Mỗi kỳ phải tự tính của mình
+- [x] Phép kiểm tra 4 và 5 cho nhóm hàng, nhánh hàng, màu, loại món, mức giá. Vì bảng giữ ba nhóm hàng đầu, đếm thêm trung bình còn trùng mấy nhóm
+- [x] Đừng dẫn riêng "50,5% so với 40,4%" của `price_band`. Chỉ cần tính mốc giá theo lượt thay vì theo dòng, số 40,4% đã thành 47,3%
+- [x] Quyết định giữ hay bỏ loại món, kèm số: giữ để mô tả, chưa dùng để xếp hạng. Bảng số cho cả năm thuộc tính ở [profile_nbp.md](../../docs/profile_nbp.md#giữ-hay-bỏ-từng-thuộc-tính)
+- [x] Mở pull request chính thức trước 18 giờ, nhờ Phát review
 
 ## CP4 và CP5 (31/12)
 
