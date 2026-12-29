@@ -114,6 +114,10 @@ Cluster vẫn chạy sau khi script kết thúc. Lệnh dưới đây dừng clu
 docker compose -f compose.spark.yaml down
 ```
 
+## Hồ sơ thời điểm mua (M2 — Duy)
+
+Job `src/profile_nbt.py` tạo bảng một dòng mỗi khách từ Silver, gồm số ngày mua 180/365 ngày, ngày mua cuối, nhịp mua và mùa/thứ thường mua. Xem [quy ước, định nghĩa cột và lệnh chạy](docs/profile_nbt.md). Mùa/thứ đang chờ đánh giá CP3 trước khi quyết định đưa vào hồ sơ chung.
+
 ## Kiểm tra PySpark cục bộ (tùy chọn)
 
 Yêu cầu: **Python >= 3.10** và **Java (OpenJDK 17)**.
