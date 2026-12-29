@@ -42,12 +42,79 @@ Mỗi người phụ trách một câu hỏi: Huy làm NBP, Phát làm NBC, Duy 
 
 - `docs/` — Đề bài ([project2.md](docs/project2.md)), tổng quan bài toán ([problem_overview.md](docs/problem_overview.md)), kết quả M1 ([landscape_review.md](docs/landscape_review.md))
 - `notebooks/` — Notebook khám phá dữ liệu (EDA) và thử nghiệm. Số liệu của M1 ở [m1_bang_chung.ipynb](notebooks/m1_bang_chung.ipynb)
-- `src/` — Mã nguồn PySpark xử lý dữ liệu và mô hình ([check_spark.py](src/check_spark.py))
+- `src/` — Các job PySpark dùng chung [create_spark](src/spark_session.py) và [đường dẫn dữ liệu](src/data_paths.py).
+- `scripts/run_pipeline.ps1` — Chạy các job theo thứ tự trên Spark Standalone.
+- `config/paths.json` — Tên thư mục CSV, Bronze và Silver.
 - `sample_data/` — Dữ liệu mẫu nhỏ để chạy thử nhanh (không đưa file raw 31.7M dòng lên Git)
 - `pyproject.toml` — Khai báo thông tin dự án và các thư viện phụ thuộc
 - `README.md` — Giới thiệu repository và phân công công việc
 
-## Cài đặt môi trường & PySpark
+## Chạy pipeline trên Docker Desktop
+
+Mở Docker Desktop ở chế độ Linux containers. Từ thư mục gốc của repo, mở PowerShell và đặt ba file `articles.csv`, `customers.csv`, `transactions_train.csv` vào `data/` cho lần ingest đầu tiên. Container đã có Spark 3.5.7, Java và Python.
+
+```powershell
+.\scripts\run_pipeline.ps1
+```
+
+Nếu Windows PowerShell chặn script cục bộ, có thể chạy với chính sách chỉ áp dụng cho tiến trình này.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\run_pipeline.ps1
+```
+
+Script khởi động [cluster](compose.spark.yaml), chờ tối đa 90 giây cho 2 Worker đăng ký với Master và gửi từng job bằng `spark-submit --master spark://spark-master:7077`. Thứ tự mặc định là **ingest → validate → clean → EDA**. Nếu một job trả mã lỗi, script dừng trước bước kế tiếp. Khi thành công, terminal hiện `[OK] all`.
+
+### Chọn bước chạy
+
+| Lệnh PowerShell | Tác dụng |
+|---|---|
+| `.\scripts\run_pipeline.ps1 -Step ingest` | Chuyển CSV sang Bronze. Phân vùng giao dịch theo năm và tháng. |
+| `.\scripts\run_pipeline.ps1 -Step validate` | Kiểm tra Bronze, chỉ đọc dữ liệu. |
+| `.\scripts\run_pipeline.ps1 -Step clean` | Kiểm tra Bronze trước khi tạo Silver. Đối chiếu số dòng khi ghi từng bảng. |
+| `.\scripts\run_pipeline.ps1 -Step eda` | Phân tích sản phẩm và giá trên Silver. Bài EDA hiện yêu cầu đủ 31.788.324 giao dịch H&M. |
+| `.\scripts\run_pipeline.ps1 -Step query` | Xem số dòng, thời gian, mẫu giao dịch và nhóm sản phẩm trên Bronze. |
+| `.\scripts\run_pipeline.ps1 -Step checks -Questions Q1,Q2` | Kiểm tra số dòng, ngày thiếu và khóa ngoại trên Bronze. Bỏ `-Questions` để chạy cả Q1–Q6. |
+
+`query` và `checks` là hai bước tùy chọn. Để thử với bộ dữ liệu nhỏ, chạy `ingest` rồi `clean` và `query` riêng.
+
+### Vị trí dữ liệu và cách chạy lại
+
+| Tầng | Trên máy | Trong container | Nội dung |
+|---|---|---|---|
+| CSV | `data/` | `/workspace/data` | File gốc, chỉ đọc |
+| Bronze | `spark_output/hm_v1/` | `/output/hm_v1` | Parquet sau ingest, giữ ID dạng chuỗi |
+| Silver | `spark_output/silver/` | `/output/silver` | Parquet đã chuẩn hóa tuổi, nhãn sản phẩm và kênh mua |
+
+Mỗi tầng Parquet gồm `articles`, `customers` và `transactions`. Script kiểm tra file `_SUCCESS` và dữ liệu Parquet của từng bảng. Với các tầng do script tạo mới, file `_pipeline.json` còn ghi tên thư mục nguồn và trạng thái hoàn thành của job. Dữ liệu cũ chưa có file này vẫn dùng được.
+
+Khi chạy lại, script in `[SKIP]` cho tầng đã hoàn thành. Validation và EDA vẫn chạy khi chọn `all`. Nếu phát hiện dữ liệu dang dở hoặc nguồn khác với thông tin đã ghi, script dừng và báo thư mục cần kiểm tra. Các job ghi dữ liệu giữ chế độ `errorifexists`.
+
+Script không tự phát hiện thay đổi nội dung CSV hay logic làm sạch. Để tạo bản mới, sửa [config/paths.json](config/paths.json) rồi chạy lại. Dùng tên thư mục đơn, ví dụ đặt `bronze` thành `hm_v2` và `silver` thành `silver_v2` cho bộ CSV mới. Nếu chỉ thay đổi cách làm sạch, chỉ cần đổi giá trị `silver`. Giữ các thư mục cũ cho đến khi đã kiểm tra bản mới.
+
+### Quy tắc kiểm tra Bronze
+
+- **Dừng** khi bảng rỗng, khóa chính của sản phẩm hoặc khách hàng bị thiếu hay trùng, giao dịch thiếu ngày hoặc thiếu mã sản phẩm/khách hàng.
+- **Dừng** khi giá thiếu, không hữu hạn hoặc không dương, mã kênh mua bị thiếu hoặc nằm ngoài tập `{1, 2}`, hoặc tuổi có giá trị nhưng không chuyển được thành số nguyên.
+- **Cảnh báo** khi thiếu tuổi. Bước clean lưu cờ `age_missing` trong Silver. Kiểm tra tham chiếu đến danh mục sản phẩm và khách hàng nằm ở `checks -Questions Q2`.
+
+Nếu kiểm tra thất bại, xem dòng `VALIDATION_FAILED` để biết bảng, chỉ số và số dòng vi phạm. Mã nguồn nằm trong [validate_input.py](src/validate_input.py). Có thể chạy kiểm thử bằng dữ liệu Parquet tạm khi container đã khởi động.
+
+```powershell
+docker compose -f compose.spark.yaml exec -T spark-master /opt/spark/bin/spark-submit --master "local[2]" /workspace/tests/test_validate_input.py
+```
+
+### Theo dõi và dừng cluster
+
+Mở [Spark Master](http://127.0.0.1:8080) để xem Worker đã đăng ký. Khi job đang chạy, mở [Spark UI](http://127.0.0.1:4040) và chọn **Executors** để xem số task mỗi executor đã xử lý. Có thể xem thêm [Worker 1](http://127.0.0.1:8081) và [Worker 2](http://127.0.0.1:8082).
+
+Cluster vẫn chạy sau khi script kết thúc. Lệnh dưới đây dừng cluster và giữ dữ liệu trong `spark_output/`.
+
+```powershell
+docker compose -f compose.spark.yaml down
+```
+
+## Kiểm tra PySpark cục bộ (tùy chọn)
 
 Yêu cầu: **Python >= 3.10** và **Java (OpenJDK 17)**.
 

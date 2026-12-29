@@ -1,18 +1,13 @@
 import sys
 
-from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-spark = (
-    SparkSession.builder
-    .appName("hm-ingest-csv")
-    .getOrCreate()
-)
+from data_paths import BRONZE, RAW
+from spark_session import create_spark
 
-spark.sparkContext.setLogLevel("WARN")
+spark = create_spark("hm-ingest-csv")
 
-INPUT = "/workspace/data"
-OUTPUT = sys.argv[1] if len(sys.argv) > 1 else "/output/hm_v1"
+OUTPUT = sys.argv[1] if len(sys.argv) > 1 else BRONZE
 
 
 def read_raw_csv(filename, multiline=False):
@@ -24,13 +19,11 @@ def read_raw_csv(filename, multiline=False):
         .option("escape", '"')
         .option("multiLine", multiline)
         .option("mode", "FAILFAST")
-        .csv(f"{INPUT}/{filename}")
+        .csv(f"{RAW}/{filename}")
     )
 
 
 try:
-    print("Master:", spark.sparkContext.master)
-
     # Hai bảng danh mục: giữ nguyên giá trị dạng chuỗi ở bước ingest.
     # articles có cột mô tả, nên hỗ trợ nội dung được quote nhiều dòng.
     articles = read_raw_csv("articles.csv", multiline=True)
@@ -52,7 +45,7 @@ try:
         .option("enforceSchema", False)
         .option("dateFormat", "yyyy-MM-dd")
         .option("mode", "FAILFAST")
-        .csv(f"{INPUT}/transactions_train.csv")
+        .csv(f"{RAW}/transactions_train.csv")
         .withColumn("year", F.year("t_dat"))
         .withColumn("month", F.month("t_dat"))
     )

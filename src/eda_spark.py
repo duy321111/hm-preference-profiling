@@ -3,13 +3,14 @@
 
 import json
 import sys
-from pyspark.sql import SparkSession
+
+from data_paths import SILVER
+from spark_session import create_spark
 
 
 def main():
-    BASE = (sys.argv[1] if len(sys.argv) > 1 else "/output/hm_v1").rstrip("/")
-    spark = SparkSession.builder.appName("hm-eda-product-price").getOrCreate()
-    spark.sparkContext.setLogLevel("WARN")
+    BASE = (sys.argv[1] if len(sys.argv) > 1 else SILVER).rstrip("/")
+    spark = create_spark("hm-eda-product-price")
     try:
         for table in ("articles", "transactions"):
             spark.read.parquet(f"{BASE}/{table}").createOrReplaceTempView(table)
@@ -24,7 +25,7 @@ def main():
             print(json.dumps(rows, ensure_ascii=False, default=str, indent=2), flush=True)
             return rows
 
-        print(f"Spark {spark.version} | master={spark.sparkContext.master} | source={BASE}", flush=True)
+        print(f"source={BASE}", flush=True)
 
         summary = run_query("input_summary", """
             SELECT

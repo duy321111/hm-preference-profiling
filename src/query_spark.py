@@ -1,17 +1,15 @@
-from pyspark.sql import SparkSession
+import sys
 
-spark = (
-    SparkSession.builder
-    .appName("hm-query-test")
-    .getOrCreate()
-)
+from data_paths import BRONZE
+from spark_session import create_spark
 
-spark.sparkContext.setLogLevel("WARN")
+BASE = sys.argv[1] if len(sys.argv) > 1 else BRONZE
+spark = create_spark("hm-query-test")
 
 try:
     # Đọc dữ liệu đã ingest, không đọc lại CSV.
     for table in ["articles", "customers", "transactions"]:
-        df = spark.read.parquet(f"/output/hm_v1/{table}")
+        df = spark.read.parquet(f"{BASE}/{table}")
         df.createOrReplaceTempView(table)
 
     print("\n=== 1. Số dòng từng bảng ===")
