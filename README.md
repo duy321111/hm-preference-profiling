@@ -114,9 +114,9 @@ Cluster vẫn chạy sau khi script kết thúc. Lệnh dưới đây dừng clu
 docker compose -f compose.spark.yaml down
 ```
 
-## Hồ sơ món và mức giá (M2, Huy)
+## Hồ sơ món (M2, Huy)
 
-Job `src/profile_nbp.py` tạo bảng một dòng mỗi khách từ Silver: nhóm hàng, nhánh hàng, màu, loại món hay mua, và mức giá so với món cùng loại. Xem [cách tính, định nghĩa cột và lệnh chạy](docs/profile_nbp.md).
+Job `src/profile_nbp.py` tạo bảng một dòng mỗi khách từ Silver: nhóm hàng và màu hay mua, mỗi thứ tối đa ba nhãn kèm tỷ trọng. Xem [cách tính, định nghĩa cột và lệnh chạy](docs/profile_nbp.md).
 
 ## Kiểm tra PySpark cục bộ (tùy chọn)
 
