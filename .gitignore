@@ -15,6 +15,7 @@ venv/
 spark-warehouse/
 metastore_db/
 derby.log
+/spark_output/
 
 # Raw datasets (do not commit large H&M files)
 data/

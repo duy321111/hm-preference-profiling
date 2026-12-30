@@ -8,13 +8,15 @@ import json
 import sys
 from functools import reduce
 
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else "/output/hm_v1"
+from data_paths import BRONZE
+from spark_session import create_spark
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else BRONZE
 # Optional question names, e.g. Q5, to re-run only selected checks.
 ONLY = set(sys.argv[2:])
-spark = SparkSession.builder.appName("hm-six-query-checks").getOrCreate()
-spark.sparkContext.setLogLevel("ERROR")
+spark = create_spark("hm-six-query-checks", log_level="ERROR")
 
 
 def emit(label, rows):
