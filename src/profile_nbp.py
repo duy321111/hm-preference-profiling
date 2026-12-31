@@ -1,4 +1,4 @@
-"""Dựng bảng hồ sơ NBP từ Silver: mỗi khách hay mua món gì, màu gì, ở mức giá nào."""
+"""Dựng bảng hồ sơ NBP từ Silver: mỗi khách hay mua nhóm hàng nào và màu gì."""
 
 import argparse
 from datetime import date
@@ -16,45 +16,25 @@ CUTOFF = date(2020, 7, 28)
 # Tên trong hồ sơ và cột nguồn trong articles
 LABELS = {
     "garment_group": "garment_group_name",
-    "index_group": "index_group_name",
     "colour": "colour_group_name",
-    "product_type": "product_type_name",
 }
-WITH_TOP3 = ("garment_group", "colour", "product_type")
-ATTRIBUTES = [*LABELS, "price_band"]
+
+
+def item_labels(articles):
+    """Nhãn của từng món. Bảng articles nhỏ nên broadcast khi ghép."""
+    return F.broadcast(articles.select(
+        "article_id", *[F.col(source).alias(name) for name, source in LABELS.items()]
+    ))
 
 
 def build_purchases(transactions, articles):
-    """Mỗi khách, mỗi món, mỗi ngày là một lượt, kèm nhãn của món và mức giá."""
-    items = F.broadcast(articles.select(
-        "article_id", *[F.col(source).alias(name) for name, source in LABELS.items()]
-    ))
-    # Mốc giá so trong cùng loại món, cắt ở 1/3 và 2/3 số dòng giao dịch xếp theo giá
-    thresholds = (
-        transactions.join(items.select("article_id", "product_type"), "article_id")
-        .groupBy("product_type")
-        .agg(
-            F.expr("percentile_disc(1/3) WITHIN GROUP (ORDER BY price)").alias("low_max"),
-            F.expr("percentile_disc(2/3) WITHIN GROUP (ORDER BY price)").alias("mid_max"),
-        )
-    )
+    """Mỗi khách, mỗi món, mỗi ngày là một lượt, kèm nhãn của món."""
     return (
-        transactions.select("customer_id", "article_id", "t_dat", "price")
+        transactions.select("customer_id", "article_id", "t_dat")
         .repartition("customer_id")  # gom theo khách một lần, các bước sau không phải shuffle lại
         .groupBy("customer_id", "article_id", "t_dat")
-        .agg(F.count("*").alias("items"), F.min("price").alias("price"))
-        .join(items, "article_id")
-        .join(F.broadcast(thresholds), "product_type")
-        .withColumn(
-            "price_band",
-            F.when(F.col("price") <= F.col("low_max"), "low")
-             .when(F.col("price") <= F.col("mid_max"), "mid")
-             .otherwise("high"),
-        )
-        .withColumn(
-            "price_score",
-            F.when(F.col("price_band") == "low", 1).when(F.col("price_band") == "mid", 2).otherwise(3),
-        )
+        .agg(F.count("*").alias("items"))
+        .join(item_labels(articles), "article_id")
     )
 
 
@@ -64,7 +44,7 @@ def rank_labels(purchases):
     Hòa thì chọn nhãn bán chạy hơn trên toàn bộ khách, vẫn hòa thì theo chữ cái.
     Tỷ trọng chia cho mọi lượt của khách, kể cả lượt Unknown, nhưng Unknown không được xếp hạng.
     """
-    pairs = [column for name in ATTRIBUTES for column in (F.lit(name), F.col(name))]
+    pairs = [column for name in LABELS for column in (F.lit(name), F.col(name))]
     counts = (
         purchases.select("customer_id", F.explode(F.create_map(*pairs)).alias("attribute", "label"))
         .groupBy("customer_id", "attribute", "label")
@@ -81,45 +61,35 @@ def rank_labels(purchases):
         .withColumn("rank", F.row_number().over(order))
         .where(F.col("rank") <= 3)
         .groupBy("customer_id")
-        .pivot("attribute", ATTRIBUTES)
+        .pivot("attribute", list(LABELS))
         .agg(F.sort_array(F.collect_list(F.struct("rank", "label", "share"))))
     )
 
 
 def label_columns(name):
-    """Nhãn đứng đầu và tỷ trọng, thêm hai danh sách cùng thứ tự nếu cột đó giữ ba nhãn đầu."""
-    labels, shares = F.col(name)["label"], F.col(name)["share"]
-    columns = [F.get(labels, 0).alias(f"preferred_{name}"), F.get(shares, 0).alias(f"{name}_share")]
-    if name in WITH_TOP3:
-        has_label = F.size(name) > 0
-        columns += [
-            F.when(has_label, labels).alias(f"top3_{name}"),
-            F.when(has_label, shares).alias(f"top3_{name}_share"),
-        ]
-    return columns
+    """Danh sách tối đa ba nhãn và danh sách tỷ trọng cùng thứ tự. Không có nhãn nào thì cả hai để trống."""
+    has_label = F.size(name) > 0
+    return [
+        F.when(has_label, F.col(name)["label"]).alias(f"top3_{name}"),
+        F.when(has_label, F.col(name)["share"]).alias(f"top3_{name}_share"),
+    ]
 
 
 def build_preferences(transactions, articles):
     """Hồ sơ của những khách có mua trong đúng các giao dịch được đưa vào.
 
-    Mốc giá và độ bán chạy cũng tính lại từ các giao dịch đó, nên dùng được cho phép kiểm tra 4.
+    Độ bán chạy cũng tính lại từ các giao dịch đó, nên dùng được cho phép kiểm tra 4.
     """
     purchases = build_purchases(transactions, articles)
     totals = purchases.groupBy("customer_id").agg(
         F.count("*").alias("purchase_count"),
         F.sum("items").alias("items_purchased"),
-        F.avg("price_score").alias("price_level"),
     )
-    band, band_share = F.col("price_band")["label"], F.col("price_band")["share"]
     return totals.join(rank_labels(purchases), "customer_id", "left").select(
         "customer_id",
         "purchase_count",
         "items_purchased",
         *[column for name in LABELS for column in label_columns(name)],
-        F.when(F.get(band_share, 0) == F.get(band_share, 1), "mixed")
-         .otherwise(F.get(band, 0)).alias("price_band"),
-        F.get(band_share, 0).alias("price_band_share"),
-        "price_level",
     )
 
 
@@ -140,34 +110,36 @@ def build_profile(customers, articles, transactions, cutoff=CUTOFF):
 
 
 def invalid_label(name):
-    """Điều kiện SQL đúng khi các cột của một nhãn mâu thuẫn nhau."""
-    label, share, top, top_share = f"preferred_{name}", f"{name}_share", f"top3_{name}", f"top3_{name}_share"
+    """Điều kiện SQL đúng khi hai danh sách của một thuộc tính sai hoặc mâu thuẫn nhau."""
+    top, shares = f"top3_{name}", f"top3_{name}_share"
     rules = [
-        f"({label} IS NULL) <> ({share} IS NULL)",
-        f"{label} = 'Unknown'",
-        f"{share} <= 0 OR {share} > 1",
+        f"({top} IS NULL) <> ({shares} IS NULL)",
+        f"{top} IS NOT NULL AND SIZE({top}) NOT BETWEEN 1 AND 3",  # Spark 3.5: SIZE(NULL) = -1
+        f"SIZE({top}) <> SIZE({shares})",
+        f"SIZE(ARRAY_DISTINCT({top})) <> SIZE({top})",
+        f"EXISTS({top}, x -> x IS NULL OR x = 'Unknown')",
+        f"EXISTS({shares}, x -> x IS NULL OR x <= 0 OR x > 1)",
+        f"{shares} <> SORT_ARRAY({shares}, false)",
+        f"AGGREGATE({shares}, 0D, (total, x) -> total + x) > 1 + 1e-9",
     ]
-    if name in WITH_TOP3:
-        rules += [
-            f"({label} IS NULL) <> ({top} IS NULL)",
-            f"({label} IS NULL) <> ({top_share} IS NULL)",
-            f"{top} IS NOT NULL AND SIZE({top}) NOT BETWEEN 1 AND 3",  # Spark 3.5: SIZE(NULL) = -1
-            f"SIZE({top}) <> SIZE({top_share})",
-            f"SIZE(ARRAY_DISTINCT({top})) <> SIZE({top})",
-            f"EXISTS({top}, x -> x IS NULL OR x = 'Unknown')",
-            f"EXISTS({top_share}, x -> x IS NULL OR x <= 0)",
-            f"{top_share} <> SORT_ARRAY({top_share}, false)",
-            f"AGGREGATE({top_share}, 0D, (total, x) -> total + x) > 1 + 1e-9",
-            f"GET({top}, 0) <> {label} OR GET({top_share}, 0) <> {share}",
-        ]
     return " OR ".join(f"COALESCE({rule}, false)" for rule in rules)
 
 
-def validate_profile(profile, customers, transactions, cutoff=CUTOFF, metadata=None):
+def validate_profile(profile, customers, articles, transactions, cutoff=CUTOFF, metadata=None):
     """Đối chiếu bảng với customers và giao dịch đến ngày chốt. Sai một mục thì dừng job."""
-    history = transactions.where(F.col("t_dat") <= F.lit(cutoff)).agg(
-        F.count("*").alias("items"), F.countDistinct("customer_id").alias("buyers")
-    ).first()
+    # Ghép left để món thiếu trong articles vẫn được đếm. Khách chỉ mua Unknown thì không có nhãn để xếp hạng
+    history = (
+        transactions.where(F.col("t_dat") <= F.lit(cutoff))
+        .join(item_labels(articles), "article_id", "left")
+        .groupBy("customer_id")
+        .agg(F.count("*").alias("items"), *[F.max(F.col(name) != "Unknown").alias(name) for name in LABELS])
+        .agg(
+            F.count("*").alias("buyers"),
+            F.sum("items").alias("items"),
+            *[F.count_if(name).alias(name) for name in LABELS],
+        )
+        .first()
+    )
     total = customers.count()
     expected = {
         "row_count": total,
@@ -175,10 +147,10 @@ def validate_profile(profile, customers, transactions, cutoff=CUTOFF, metadata=N
         "customers_outside_source": 0,
         "cold_customers": total - history["buyers"],
         "items_purchased": history["items"],
+        **{f"customers_with_{name}": history[name] for name in LABELS},
     }
 
-    preferences = [name for name in profile.columns if name not in (
-        "customer_id", "cutoff_date", "is_cold_start", "purchase_count", "items_purchased")]
+    preferences = [column for name in LABELS for column in (f"top3_{name}", f"top3_{name}_share")]
     has_preference = " OR ".join(f"{name} IS NOT NULL" for name in preferences)
     invalid = {
         "missing_key_or_count": "customer_id IS NULL OR is_cold_start IS NULL"
@@ -187,9 +159,6 @@ def validate_profile(profile, customers, transactions, cutoff=CUTOFF, metadata=N
         "cold_flag_mismatch": "is_cold_start <> (purchase_count = 0)",
         "cold_with_values": f"is_cold_start AND (items_purchased <> 0 OR {has_preference})",
         "items_below_purchases": "purchase_count < 0 OR items_purchased < purchase_count",
-        "invalid_price": "NOT is_cold_start AND NOT COALESCE("
-                         "price_band IN ('low', 'mid', 'high', 'mixed') AND price_level BETWEEN 1 AND 3"
-                         " AND price_band_share > 0 AND price_band_share <= 1, false)",
         **{f"invalid_{name}": invalid_label(name) for name in LABELS},
     }
     expected.update(dict.fromkeys(invalid, 0))
@@ -199,6 +168,7 @@ def validate_profile(profile, customers, transactions, cutoff=CUTOFF, metadata=N
         F.countDistinct("customer_id").alias("unique_customers"),
         F.count_if("is_cold_start").alias("cold_customers"),
         F.sum("items_purchased").alias("items_purchased"),
+        *[F.count(f"top3_{name}").alias(f"customers_with_{name}") for name in LABELS],
         *[F.count_if(F.expr(rule)).alias(name) for name, rule in invalid.items()],
     ).first().asDict()
     observed["customers_outside_source"] = profile.join(customers, "customer_id", "left_anti").count()
@@ -235,7 +205,7 @@ def main():
 
         # Kiểm tra trên file đã lưu, đúng thứ sẽ giao cho nhóm
         saved = spark.read.parquet(output)
-        checked = validate_profile(saved, customers, transactions, args.cutoff, metadata)
+        checked = validate_profile(saved, customers, articles, transactions, args.cutoff, metadata)
         metadata.add_table_metrics(
             table_name=TABLE,
             source_path=args.input,
