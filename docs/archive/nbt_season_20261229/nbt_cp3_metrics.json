@@ -1,0 +1,362 @@
+{
+  "attrition": {
+    "period1_buyers": 957022,
+    "no_purchase_period2": 362001,
+    "eligible_both_3days": 294217,
+    "eligible_both_6days": 130084,
+    "no_purchase_period2_share": 0.37825776209951284
+  },
+  "comparisons": {
+    "cross_period_3days": {
+      "customers": 294217,
+      "preferred_weekday_same": 70174,
+      "preferred_weekday_baseline_same": 91458,
+      "preferred_weekday_personal_only": 37961,
+      "preferred_weekday_baseline_only": 59245,
+      "preferred_season_same": 80913,
+      "preferred_season_baseline_same": 67814,
+      "preferred_season_personal_only": 50177,
+      "preferred_season_baseline_only": 37078,
+      "median_gap_days_paired": 294217,
+      "median_gap_days_mae": 24.409002538942346,
+      "preferred_weekday_share_paired": 294217,
+      "preferred_weekday_share_mae": 0.13639669461219234,
+      "preferred_season_share_paired": 294217,
+      "preferred_season_share_mae": 0.1548894588948001,
+      "median_gap_days_baseline_mae": 21.164727055200753,
+      "median_gap_days_symmetric_relative_difference": 0.6631064549442699,
+      "baseline_labels": {
+        "preferred_weekday": 6,
+        "preferred_season": 2
+      },
+      "baseline_median_gap_days": 27.0,
+      "preferred_weekday_agreement": 0.23851103097373708,
+      "preferred_weekday_baseline_agreement": 0.31085219412882326,
+      "preferred_weekday_lift_pp": -7.234116315508618,
+      "preferred_weekday_lift_95ci_pp": [
+        -7.440164368040311,
+        -7.028068262976925
+      ],
+      "preferred_season_agreement": 0.2750113011824606,
+      "preferred_season_baseline_agreement": 0.23048974056563692,
+      "preferred_season_lift_pp": 4.452156061682366,
+      "preferred_season_lift_95ci_pp": [
+        4.256033306882294,
+        4.6482788164824385
+      ]
+    },
+    "cross_period_matched_6days": {
+      "customers": 130084,
+      "preferred_weekday_same": 31264,
+      "preferred_weekday_baseline_same": 37116,
+      "preferred_weekday_personal_only": 18537,
+      "preferred_weekday_baseline_only": 24389,
+      "preferred_season_same": 36518,
+      "preferred_season_baseline_same": 30901,
+      "preferred_season_personal_only": 22271,
+      "preferred_season_baseline_only": 16654,
+      "median_gap_days_paired": 130084,
+      "median_gap_days_mae": 10.580997663048493,
+      "preferred_weekday_share_paired": 130084,
+      "preferred_weekday_share_mae": 0.0969193269080037,
+      "preferred_season_share_paired": 130084,
+      "preferred_season_share_mae": 0.11440639082040306,
+      "median_gap_days_baseline_mae": 11.694651148488669,
+      "median_gap_days_symmetric_relative_difference": 0.5211021873553342,
+      "baseline_labels": {
+        "preferred_weekday": 6,
+        "preferred_season": 2
+      },
+      "baseline_median_gap_days": 27.0,
+      "preferred_weekday_agreement": 0.2403370130069801,
+      "preferred_weekday_baseline_agreement": 0.28532332954091205,
+      "preferred_weekday_lift_pp": -4.498631653393195,
+      "preferred_weekday_lift_95ci_pp": [
+        -4.809845012013926,
+        -4.187418294772464
+      ],
+      "preferred_season_agreement": 0.28072629992927645,
+      "preferred_season_baseline_agreement": 0.23754650840995048,
+      "preferred_season_lift_pp": 4.3179791519325965,
+      "preferred_season_lift_95ci_pp": [
+        4.021638729599737,
+        4.614319574265456
+      ]
+    },
+    "alternating_p1": {
+      "customers": 233912,
+      "preferred_weekday_same": 50607,
+      "preferred_weekday_baseline_same": 51099,
+      "preferred_weekday_personal_only": 32235,
+      "preferred_weekday_baseline_only": 32727,
+      "preferred_season_same": 114740,
+      "preferred_season_baseline_same": 18863,
+      "preferred_season_personal_only": 95877,
+      "preferred_season_baseline_only": 0,
+      "median_gap_days_paired": 233912,
+      "median_gap_days_mae": 15.214869267074798,
+      "preferred_weekday_share_paired": 233912,
+      "preferred_weekday_share_mae": 0.14957296046495594,
+      "preferred_season_share_paired": 233912,
+      "preferred_season_share_mae": 0.11192535165352363,
+      "median_gap_days_baseline_mae": 24.991582304456376,
+      "median_gap_days_symmetric_relative_difference": 0.280564997807254,
+      "baseline_labels": {
+        "preferred_weekday": 6,
+        "preferred_season": 4
+      },
+      "baseline_median_gap_days": 56.0,
+      "preferred_weekday_agreement": 0.2163505933855467,
+      "preferred_weekday_baseline_agreement": 0.21845394849345054,
+      "preferred_weekday_lift_pp": -0.2103355107903826,
+      "preferred_weekday_lift_95ci_pp": [
+        -0.4239008312915367,
+        0.0032298097107715147
+      ],
+      "preferred_season_agreement": 0.4905263517904169,
+      "preferred_season_baseline_agreement": 0.08064143780567051,
+      "preferred_season_lift_pp": 40.98849139847464,
+      "preferred_season_lift_95ci_pp": [
+        40.78918094635749,
+        41.187801850591796
+      ]
+    },
+    "alternating_p1_matched_6days": {
+      "customers": 130084,
+      "preferred_weekday_same": 27532,
+      "preferred_weekday_baseline_same": 27662,
+      "preferred_weekday_personal_only": 17948,
+      "preferred_weekday_baseline_only": 18078,
+      "preferred_season_same": 67371,
+      "preferred_season_baseline_same": 9748,
+      "preferred_season_personal_only": 57623,
+      "preferred_season_baseline_only": 0,
+      "median_gap_days_paired": 130084,
+      "median_gap_days_mae": 12.649122874450356,
+      "preferred_weekday_share_paired": 130084,
+      "preferred_weekday_share_mae": 0.13624817848931434,
+      "preferred_season_share_paired": 130084,
+      "preferred_season_share_mae": 0.09627571948005123,
+      "median_gap_days_baseline_mae": 24.2708480674026,
+      "median_gap_days_symmetric_relative_difference": 0.25892980846232977,
+      "baseline_labels": {
+        "preferred_weekday": 6,
+        "preferred_season": 4
+      },
+      "baseline_median_gap_days": 56.0,
+      "preferred_weekday_agreement": 0.21164785830694013,
+      "preferred_weekday_baseline_agreement": 0.21264721257033917,
+      "preferred_weekday_lift_pp": -0.09993542633990327,
+      "preferred_weekday_lift_95ci_pp": [
+        -0.38591900551001507,
+        0.18604815283020854
+      ],
+      "preferred_season_agreement": 0.5179038159958181,
+      "preferred_season_baseline_agreement": 0.07493619507395222,
+      "preferred_season_lift_pp": 44.29676209218659,
+      "preferred_season_lift_95ci_pp": [
+        44.026819129120774,
+        44.566705055252406
+      ]
+    },
+    "alternating_p2": {
+      "customers": 206283,
+      "preferred_weekday_same": 44811,
+      "preferred_weekday_baseline_same": 64739,
+      "preferred_weekday_personal_only": 21582,
+      "preferred_weekday_baseline_only": 41510,
+      "preferred_season_same": 100827,
+      "preferred_season_baseline_same": 20122,
+      "preferred_season_personal_only": 80705,
+      "preferred_season_baseline_only": 0,
+      "median_gap_days_paired": 206283,
+      "median_gap_days_mae": 16.32498315421048,
+      "preferred_weekday_share_paired": 206283,
+      "preferred_weekday_share_mae": 0.15029888469540892,
+      "preferred_season_share_paired": 206283,
+      "preferred_season_share_mae": 0.11432820724276425,
+      "median_gap_days_baseline_mae": 26.47345636819321,
+      "median_gap_days_symmetric_relative_difference": 0.2930444289927239,
+      "baseline_labels": {
+        "preferred_weekday": 6,
+        "preferred_season": 4
+      },
+      "baseline_median_gap_days": 58.0,
+      "preferred_weekday_agreement": 0.21723069763383313,
+      "preferred_weekday_baseline_agreement": 0.3138358468705613,
+      "preferred_weekday_lift_pp": -9.66051492367282,
+      "preferred_weekday_lift_95ci_pp": [
+        -9.895506206558698,
+        -9.42552364078694
+      ],
+      "preferred_season_agreement": 0.4887799770218583,
+      "preferred_season_baseline_agreement": 0.0975456048244402,
+      "preferred_season_lift_pp": 39.12343721974182,
+      "preferred_season_lift_95ci_pp": [
+        38.91283207901758,
+        39.33404236046604
+      ]
+    },
+    "alternating_p2_matched_6days": {
+      "customers": 130084,
+      "preferred_weekday_same": 28084,
+      "preferred_weekday_baseline_same": 39936,
+      "preferred_weekday_personal_only": 13775,
+      "preferred_weekday_baseline_only": 25627,
+      "preferred_season_same": 63832,
+      "preferred_season_baseline_same": 14697,
+      "preferred_season_personal_only": 49135,
+      "preferred_season_baseline_only": 0,
+      "median_gap_days_paired": 130084,
+      "median_gap_days_mae": 14.694566587743305,
+      "preferred_weekday_share_paired": 130084,
+      "preferred_weekday_share_mae": 0.1416665668299512,
+      "preferred_season_share_paired": 130084,
+      "preferred_season_share_mae": 0.10375269859905162,
+      "median_gap_days_baseline_mae": 26.00147981304388,
+      "median_gap_days_symmetric_relative_difference": 0.27452910406808895,
+      "baseline_labels": {
+        "preferred_weekday": 6,
+        "preferred_season": 4
+      },
+      "baseline_median_gap_days": 58.0,
+      "preferred_weekday_agreement": 0.2158912702561422,
+      "preferred_weekday_baseline_agreement": 0.3070016297161834,
+      "preferred_weekday_lift_pp": -9.11103594600412,
+      "preferred_weekday_lift_95ci_pp": [
+        -9.405993041422347,
+        -8.816078850585892
+      ],
+      "preferred_season_agreement": 0.49069831800990127,
+      "preferred_season_baseline_agreement": 0.11298084314750469,
+      "preferred_season_lift_pp": 37.77174748623966,
+      "preferred_season_lift_95ci_pp": [
+        37.50828235809045,
+        38.035212614388875
+      ]
+    }
+  },
+  "periods": {
+    "p1": [
+      "2018-09-20",
+      "2019-07-28"
+    ],
+    "p2": [
+      "2019-09-20",
+      "2020-07-28"
+    ]
+  },
+  "input": "/output/silver",
+  "cp2": "/output/profile_nbt_20200728",
+  "spark_version": "3.5.7",
+  "distribution": {
+    "customers": 1371980,
+    "last_purchase_date_non_null": 1319403,
+    "first_last_purchase_date": "2018-09-20",
+    "latest_last_purchase_date": "2020-07-28",
+    "purchase_days_all_non_null": 1371980,
+    "purchase_days_all_p10_p50_p90": [
+      1,
+      3,
+      16
+    ],
+    "purchase_days_365d_non_null": 1371980,
+    "purchase_days_365d_p10_p50_p90": [
+      0,
+      1,
+      8
+    ],
+    "purchase_days_180d_non_null": 1371980,
+    "purchase_days_180d_p10_p50_p90": [
+      0,
+      1,
+      4
+    ],
+    "days_since_last_non_null": 1319403,
+    "days_since_last_p10_p50_p90": [
+      12,
+      142,
+      561
+    ],
+    "median_gap_days_non_null": 702325,
+    "median_gap_days_p10_p50_p90": [
+      12.0,
+      38.0,
+      133.0
+    ],
+    "preferred_weekday_share_non_null": 983303,
+    "preferred_weekday_share_p10_p50_p90": [
+      0.2857142857142857,
+      0.5,
+      1.0
+    ],
+    "preferred_weekday_share_equal_0": 0,
+    "preferred_weekday_share_equal_1": 364574,
+    "preferred_season_share_non_null": 983303,
+    "preferred_season_share_p10_p50_p90": [
+      0.375,
+      0.6666666666666666,
+      1.0
+    ],
+    "preferred_season_share_equal_0": 0,
+    "preferred_season_share_equal_1": 425107,
+    "labels": {
+      "preferred_weekday": [
+        {
+          "preferred_weekday": null,
+          "count": 388677
+        },
+        {
+          "preferred_weekday": 1,
+          "count": 86597
+        },
+        {
+          "preferred_weekday": 2,
+          "count": 102773
+        },
+        {
+          "preferred_weekday": 3,
+          "count": 131054
+        },
+        {
+          "preferred_weekday": 4,
+          "count": 157342
+        },
+        {
+          "preferred_weekday": 5,
+          "count": 188726
+        },
+        {
+          "preferred_weekday": 6,
+          "count": 241318
+        },
+        {
+          "preferred_weekday": 7,
+          "count": 75493
+        }
+      ],
+      "preferred_season": [
+        {
+          "preferred_season": null,
+          "count": 388677
+        },
+        {
+          "preferred_season": 1,
+          "count": 188115
+        },
+        {
+          "preferred_season": 2,
+          "count": 178367
+        },
+        {
+          "preferred_season": 3,
+          "count": 355358
+        },
+        {
+          "preferred_season": 4,
+          "count": 261463
+        }
+      ]
+    }
+  }
+}
