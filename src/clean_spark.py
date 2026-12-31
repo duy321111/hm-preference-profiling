@@ -4,11 +4,23 @@ from pyspark.sql import functions as F
 
 from data_paths import BRONZE, SILVER
 from spark_session import create_spark
+from pipeline_metadata import PipelineMetadata
 
 spark = create_spark("hm-clean-data")
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else BRONZE
 OUTPUT = sys.argv[2] if len(sys.argv) > 2 else SILVER
+
+METADATA_DIR = (
+    sys.argv[3]
+    if len(sys.argv) > 3
+    else "/output/metadata"
+)
+
+metadata = PipelineMetadata(
+    "clean_spark",
+    metadata_dir=METADATA_DIR
+)
 
 try:
     customers = spark.read.parquet(f"{BASE}/customers")
@@ -76,12 +88,35 @@ try:
 
         saved_count = spark.read.parquet(path).count()
 
+        # Ghi metadata của bảng
+        metadata.add_table_metrics(
+            table_name=name,
+            source_path=f"{BASE}/{name}",
+            target_path=path,
+            input_rows=raw_count,
+            output_rows=saved_count
+        )
+
+        # Ghi kết quả Data Quality
+        metadata.add_quality_check(
+            table_name=name,
+            check_name="row_count_preserved",
+            expected=raw_count,
+            observed=saved_count,
+            status="PASS" if raw_count == saved_count else "FAIL"
+        )
+
         if raw_count != saved_count:
-            raise ValueError(f"{name}: Bronze={raw_count}, Silver={saved_count}")
+            raise ValueError(
+                f"{name}: Bronze={raw_count}, Silver={saved_count}"
+            )
 
         print(f"{name}: {raw_count} -> {saved_count}")
 
     print("CLEANING_COMPLETED")
-
+    metadata.finish("SUCCESS")
+except Exception as e:
+    metadata.finish("FAILED", str(e))
+    raise
 finally:
     spark.stop()

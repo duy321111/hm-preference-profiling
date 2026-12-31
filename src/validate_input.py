@@ -4,9 +4,9 @@ import sys
 
 from data_paths import BRONZE
 from spark_session import create_spark
+from pipeline_metadata import PipelineMetadata
 
-
-def validate(spark, base: str) -> None:
+def validate(spark, base: str, metadata=None) -> None:
     """Báo cáo các chỉ số và dừng job nếu dữ liệu vi phạm quy tắc bắt buộc."""
     for table in ("articles", "customers", "transactions"):
         spark.read.parquet(f"{base}/{table}").createOrReplaceTempView(table)
@@ -14,12 +14,41 @@ def validate(spark, base: str) -> None:
     errors = []
 
     def report(table, metrics, *error_fields):
-        print(table, " ".join(f"{key}={value}" for key, value in metrics.items()), flush=True)
-        if metrics.get("total_rows") == 0:
-            errors.append(f"{table}.total_rows=0")
-        for field in error_fields:
-            if metrics[field]:
-                errors.append(f"{table}.{field}={metrics[field]}")
+        print(
+            table,
+            " ".join(f"{key}={value}" for key, value in metrics.items()),
+            flush=True
+        )
+
+        for field, value in metrics.items():
+
+            if field == "total_rows":
+                expected = "> 0"
+                status = "PASS" if value > 0 else "FAIL"
+
+            elif field in error_fields:
+                expected = 0
+                status = "PASS" if value == 0 else "FAIL"
+
+            elif field == "missing_age":
+                expected = "nullable"
+                status = "WARN" if value > 0 else "PASS"
+
+            else:
+                expected = None
+                status = "INFO"
+
+            if metadata is not None:
+                metadata.add_quality_check(
+                    table_name=table,
+                    check_name=field,
+                    expected=expected,
+                    observed=value,
+                    status=status
+                )
+
+            if status == "FAIL":
+                errors.append(f"{table}.{field}={value}")
 
     # Không tính ID trống vào số khóa khác nhau hoặc số bản ghi trùng.
     for table, key in (("articles", "article_id"), ("customers", "customer_id")):
@@ -84,12 +113,32 @@ def validate(spark, base: str) -> None:
 
 def main():
     base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else BRONZE
-    spark = create_spark("hm-validate-input")
+
+    metadata_dir = (
+        sys.argv[2] if len(sys.argv) > 2
+        else "/output/metadata"
+    )
+
+    metadata = PipelineMetadata(
+        pipeline_name="hm-validate-input",
+        metadata_dir=metadata_dir
+    )
+
+    spark = None
+
     try:
-        validate(spark, base)
+        spark = create_spark("hm-validate-input")
+
+        validate(spark, base, metadata)
+
+        metadata.finish("SUCCESS")
+
+    except Exception as e:
+        metadata.finish("FAILED", str(e))
+        raise
+
     finally:
-        spark.stop()
-
-
+        if spark is not None:
+            spark.stop()
 if __name__ == "__main__":
     main()

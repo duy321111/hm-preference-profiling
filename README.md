@@ -117,6 +117,9 @@ docker compose -f compose.spark.yaml down
 ## Hồ sơ thời điểm mua (M2 — Duy)
 
 Job `src/profile_nbt.py` tạo hồ sơ theo **quý lịch** (Q1: 1–3, Q2: 4–6, Q3: 7–9, Q4: 10–12), kèm tần suất, lần mua cuối và nhịp mua. Đã tính lại CP2/CP3 theo quý bằng Spark 3.5.7. Xem [CP2](docs/profile_nbt.md), [CP3](docs/nbt_cp3.md), [notebook](notebooks/profile_nbt_duy.ipynb). Quý cá nhân kém mốc chung 5,27 điểm phần trăm giữa hai kỳ; giữ cột trong bảng ứng viên, chưa chọn làm thuộc tính bền vững dùng chính.
+## Hồ sơ món và mức giá (M2, Huy)
+
+Job `src/profile_nbp.py` tạo bảng một dòng mỗi khách từ Silver: nhóm hàng, nhánh hàng, màu, loại món hay mua, và mức giá so với món cùng loại. Xem [cách tính, định nghĩa cột và lệnh chạy](docs/profile_nbp.md).
 
 ## Kiểm tra PySpark cục bộ (tùy chọn)
 
