@@ -1,6 +1,7 @@
 """Kiểm tra hồ sơ kênh và giá của Phát bằng các giao dịch giả lập."""
 
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -9,7 +10,7 @@ from pyspark.sql import SparkSession
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 try:
-    from profile_nbc import build_profile
+    from profile_nbc import build_profile, write_gold
 finally:
     sys.path.pop(0)
 
@@ -91,6 +92,89 @@ class TestProfileNBC(unittest.TestCase):
         self.assertAlmostEqual(r.online_share_delta_90d, 3 / 4 - 1 / 3)
         for key in ("thieu_truoc", "thieu_sau"):
             self.assertIsNone(self.profiles[key].online_share_delta_90d)
+
+
+class TestWriteGoldNBC(unittest.TestCase):
+    """Kiểm tra ghi Gold bằng bộ khách nhỏ và ngày chốt tùy chọn."""
+
+    def setUp(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        self.pa, self.pq = pa, pq
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.cutoff = date(2020, 6, 30)
+        self.rows = [
+            {"customer_id": "a", "cutoff_date": self.cutoff, "store_days": 1,
+             "online_days": 1, "online_share": 0.5, "preferred_channel": "online",
+             "last_channel": "both", "avg_below_peak": 0.1},
+            {"customer_id": "b", "cutoff_date": self.cutoff, "store_days": 0,
+             "online_days": 0, "online_share": None, "preferred_channel": None,
+             "last_channel": None, "avg_below_peak": None},
+        ]
+
+    def write_inputs(self):
+        analysis = self.root / "analysis.parquet"
+        customers = self.root / "customers.parquet"
+        self.pq.write_table(self.pa.Table.from_pylist(self.rows), analysis)
+        self.pq.write_table(self.pa.table({"customer_id": ["a", "b"]}), customers)
+        return analysis, customers
+
+    def test_cutoff_and_customer_set(self):
+        analysis, customers = self.write_inputs()
+        dest = write_gold(analysis, self.root / "gold", cutoff="2020-06-30",
+                          customers_path=customers)
+        self.assertEqual(self.pq.read_table(dest).num_rows, 2)
+        self.assertTrue((dest.parent / "_SUCCESS").exists())
+        # Chạy lại cùng nội dung là an toàn, không ghi đè bản khác.
+        self.assertEqual(write_gold(analysis, dest.parent, self.cutoff, customers), dest)
+
+    def test_wrong_cutoff_does_not_publish(self):
+        analysis, customers = self.write_inputs()
+        with self.assertRaisesRegex(ValueError, "ngày chốt"):
+            write_gold(analysis, self.root / "gold", "2020-07-28", customers)
+        self.assertFalse((self.root / "gold" / "_SUCCESS").exists())
+
+    def test_id_missing_duplicate_or_not_in_source(self):
+        for values in (["a", "a"], ["a", ""], ["a", None], ["a", "c"]):
+            with self.subTest(values=values):
+                for row, value in zip(self.rows, values):
+                    row["customer_id"] = value
+                analysis, customers = self.write_inputs()
+                with self.assertRaises(ValueError):
+                    write_gold(analysis, self.root / "gold", self.cutoff, customers)
+
+    def test_cold_start_must_have_null_features(self):
+        self.rows[1]["online_share"] = 0.0
+        analysis, customers = self.write_inputs()
+        with self.assertRaisesRegex(ValueError, "Giá trị trống"):
+            write_gold(analysis, self.root / "gold", self.cutoff, customers)
+
+    def test_without_source_does_not_require_hard_coded_count(self):
+        analysis, _ = self.write_inputs()
+        dest = write_gold(analysis, self.root / "gold", self.cutoff)
+        self.assertEqual(self.pq.read_table(dest).num_rows, 2)
+
+    def test_two_cutoffs_are_kept_separately(self):
+        analysis, customers = self.write_inputs()
+        first = write_gold(analysis, self.root / "2020-06-30", self.cutoff, customers)
+        for row in self.rows:
+            row["cutoff_date"] = date(2020, 7, 30)
+        analysis, customers = self.write_inputs()
+        second = write_gold(analysis, self.root / "2020-07-30", "2020-07-30", customers)
+        self.assertEqual(self.pq.read_table(first)["cutoff_date"][0].as_py(), self.cutoff)
+        self.assertEqual(self.pq.read_table(second)["cutoff_date"][0].as_py(), date(2020, 7, 30))
+        with self.assertRaises(ValueError):
+            write_gold(analysis, first.parent, "2020-07-30", customers)
+        self.assertEqual(self.pq.read_table(first)["cutoff_date"][0].as_py(), self.cutoff)
+
+    def test_empty_profile_is_rejected(self):
+        analysis, customers = self.write_inputs()
+        self.pq.write_table(self.pq.read_table(analysis).slice(0, 0), analysis)
+        with self.assertRaisesRegex(ValueError, "không có dòng"):
+            write_gold(analysis, self.root / "gold", self.cutoff, customers)
 
 
 if __name__ == "__main__":
