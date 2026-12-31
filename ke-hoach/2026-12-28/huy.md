@@ -28,8 +28,16 @@ Bản nháp đã có bảng này, chỉ còn:
 - [x] Sửa bước 8 của bản nháp theo cách làm chung trong [README.md](README.md). Hiện hai kỳ dài lệch nhau (313 và 365 ngày), còn hàng bán chạy và mốc giá thì tính gộp cả hai kỳ. Mỗi kỳ phải tự tính của mình
 - [x] Phép kiểm tra 4 và 5 cho nhóm hàng, nhánh hàng, màu, loại món, mức giá. Vì bảng giữ ba nhóm hàng đầu, đếm thêm trung bình còn trùng mấy nhóm
 - [x] Đừng dẫn riêng "50,5% so với 40,4%" của `price_band`. Chỉ cần tính mốc giá theo lượt thay vì theo dòng, số 40,4% đã thành 47,3%
-- [x] Quyết định giữ hay bỏ loại món, kèm số: giữ để mô tả, chưa dùng để xếp hạng. Bảng số cho cả năm thuộc tính ở [profile_nbp.md](../../docs/profile_nbp.md#giữ-hay-bỏ-từng-thuộc-tính)
+- [x] Quyết định giữ hay bỏ loại món, kèm số: giữ để mô tả, chưa dùng để xếp hạng. Bảng số cho cả năm thuộc tính ở [profile_nbp.md](../../docs/profile_nbp.md#giữ-hay-bỏ-từng-thuộc-tính). Đã đổi thành bỏ sau góp ý của mentor, xem mục dưới
 - [x] Mở pull request chính thức trước 18 giờ, nhờ Phát review
+
+## Sửa sau góp ý của mentor (tối 30/12)
+
+- [x] Chọn Phương án A: bảng còn 9 cột, giữ nhóm hàng và màu. Bỏ các cột `preferred_*`, nhánh hàng, loại món, và tạm bỏ mức giá
+- [x] Ghi phân bố từng cột và bảng giữ hay bỏ kèm số vào [profile_nbp.md](../../docs/profile_nbp.md#phân-bố-từng-cột)
+- [x] Rà nhãn cả 11 cột của `articles`. Hai cột đang giữ đều sạch, không phải đổi tên nhãn nào
+- [ ] Hỏi mentor: đề bài có "price band trung bình", vậy có cần thêm lại `price_level` không?
+- [ ] Báo Phát và Duy bảng đổi từ 22 xuống 9 cột trước khi ghép ở CP5
 
 ## CP4 và CP5 (31/12)
 
