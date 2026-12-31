@@ -13,5 +13,6 @@ dependencies = [
 dev = [
     "ipykernel",
     "jupyter",
-    "matplotlib>=3.7",
+    "matplotlib>=3.10",
+    "pyarrow>=14",
 ]

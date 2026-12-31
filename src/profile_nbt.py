@@ -6,12 +6,14 @@ from datetime import date
 from pathlib import Path
 
 from pyspark.sql import Window, functions as F
+from pyspark import StorageLevel
 
 from data_paths import SILVER
 from spark_session import create_spark
+from profile_nbt_details import add_timing_details, validate_timing_details, PROFILE_COLUMNS
 
 
-def build_profile(customers, transactions, cutoff="2020-07-28"):
+def build_legacy_profile(customers, transactions, cutoff="2020-07-28"):
     """365/180 day windows include cutoff and the preceding 364/179 days.
 
     Median gaps use all observed purchase days, with at least three days.
@@ -62,12 +64,13 @@ def build_profile(customers, transactions, cutoff="2020-07-28"):
         result = result.join(mode(label), "customer_id", "left").withColumn(
             f"preferred_{label}_share", F.col(f"_{label}_days") / F.col("purchase_days_365d")
         ).drop(f"_{label}_days")
-    return result.fillna(0, subset=["purchase_days_all", "purchase_days_365d", "purchase_days_180d"]).withColumn(
+    result = result.fillna(0, subset=["purchase_days_all", "purchase_days_365d", "purchase_days_180d"]).withColumn(
         "days_since_last", F.datediff(end, "last_purchase_date")
     ).withColumn("cutoff_date", end)
+    return result
 
 
-def validate_profile(profile, customers, expected_customers=None, expected_cold=None):
+def validate_legacy_profile(profile, customers, expected_customers=None, expected_cold=None):
     """CP2 assertions, including window consistency and cold-start nulls."""
     n = profile.count()
     if n != customers.count() or n != profile.select("customer_id").distinct().count():
@@ -101,21 +104,68 @@ def validate_profile(profile, customers, expected_customers=None, expected_cold=
     return {"customers": n, "cold_customers": cold}
 
 
+def build_profile(customers, transactions, cutoff="2020-07-28"):
+    """Approved 34-column schema. Unique purchase dates through cutoff only."""
+    cutoff = date.fromisoformat(str(cutoff))
+    end = F.lit(cutoff)
+    universe = customers.select("customer_id")
+    if universe.where("customer_id IS NULL").limit(1).count() or universe.groupBy("customer_id").count().where("count > 1").limit(1).count():
+        raise ValueError("Customer IDs must be unique and non-null")
+    history = transactions.select("customer_id", F.to_date("t_dat").alias("t_dat"))
+    if history.where("customer_id IS NULL OR t_dat IS NULL").limit(1).count():
+        raise ValueError("Invalid transaction customer/date")
+    days = history.where(F.col("t_dat") <= end).dropDuplicates(["customer_id", "t_dat"])
+    if days.join(universe, "customer_id", "left_anti").limit(1).count():
+        raise ValueError("Unknown customer in history")
+    days = days.withColumn("gap", F.datediff("t_dat", F.lag("t_dat").over(
+        Window.partitionBy("customer_id").orderBy("t_dat"))))
+    counts = days.groupBy("customer_id").agg(
+        F.count("*").alias("purchase_days_all"),
+        F.sum(F.when(F.col("t_dat") >= F.date_sub(end,364),1).otherwise(0)).alias("purchase_days_365d"),
+        F.max("t_dat").alias("last_purchase_date"),
+        F.expr("percentile(gap, 0.5)").alias("median_gap_days"),
+    )
+    base = universe.join(counts,"customer_id","left").fillna(0,subset=["purchase_days_all","purchase_days_365d"])
+    base = base.withColumn("median_gap_days",F.when(F.col("purchase_days_all")>=3,F.col("median_gap_days"))).withColumn("cutoff_date",end)
+    return add_timing_details(base,days,cutoff).select(*PROFILE_COLUMNS)
+
+
+def validate_profile(profile, customers, expected_customers=None, expected_cold=None):
+    # Historical CP3 migration still validates the archived 12-column schema.
+    if "days_since_last" in profile.columns:
+        return validate_legacy_profile(profile,customers,expected_customers,expected_cold)
+    if profile.columns != PROFILE_COLUMNS:
+        raise ValueError("Expected approved 34-column profile in dictionary order")
+    n=profile.count()
+    if n!=customers.count() or n!=profile.select("customer_id").distinct().count():
+        raise ValueError("Expected one row per customer")
+    if profile.select("customer_id").join(customers.select("customer_id"),"customer_id","left_anti").limit(1).count():
+        raise ValueError("Unknown profile customer")
+    validate_timing_details(profile)
+    cold=profile.where("purchase_days_all=0").count()
+    if expected_customers is not None and n!=expected_customers:
+        raise ValueError("Unexpected customer count")
+    if expected_cold is not None and cold!=expected_cold:
+        raise ValueError("Unexpected cold customer count")
+    return {"customers":n,"cold_customers":cold}
+
+
 def describe_profile(profile):
-    """Small aggregate report; never export individual customer identifiers."""
-    numeric = ["purchase_days_all", "purchase_days_365d", "purchase_days_180d", "days_since_last", "median_gap_days",
-               "preferred_weekday_share", "preferred_quarter_share"]
-    aggregates = [F.count("*").alias("customers"),
-                  F.max("last_purchase_date").alias("latest_purchase_date"),
-                  F.sum(F.when((F.col("purchase_days_all") > 0) & (F.col("purchase_days_365d") == 0), 1).otherwise(0)).alias("inactive_365d"),
-                  F.sum(F.when(F.col("purchase_days_all").between(1, 2), 1).otherwise(0)).alias("one_or_two_purchase_days")]
-    for col in numeric:
-        aggregates.extend([F.count(col).alias(f"{col}_non_null"),
-                           F.expr(f"percentile_approx({col}, array(0.1, 0.5, 0.9), 10000)").alias(f"{col}_p10_p50_p90")])
-    result = profile.agg(*aggregates).first().asDict()
-    result["labels"] = {}
-    for col in ("preferred_weekday", "preferred_quarter"):
-        result["labels"][col] = [r.asDict() for r in profile.groupBy(col).count().orderBy(F.col(col).asc_nulls_first()).collect()]
+    """Aggregate metrics only; no customer identifiers exported."""
+    names=[name for name,kind in profile.dtypes if kind not in ("string","date")]
+    aggs=[F.count("*").alias("customers"),F.max("last_purchase_date").alias("latest_purchase_date"),
+          F.count("last_purchase_date").alias("last_purchase_date_non_null"),
+          F.sum(F.when((F.col("purchase_days_all")>0)&(F.col("purchase_days_365d")==0),1).otherwise(0)).alias("inactive_365d"),
+          F.sum(F.when(F.col("purchase_days_all").between(1,2),1).otherwise(0)).alias("one_or_two_purchase_days")]
+    if "first_purchase_date" in profile.columns:
+        aggs.append(F.count("first_purchase_date").alias("first_purchase_date_non_null"))
+    for name in names:
+        aggs.extend([F.count(name).alias(name+"_non_null"),F.expr(f"percentile_approx({name}, array(0.1,0.5,0.9),10000)").alias(name+"_p10_p50_p90")])
+    result=profile.agg(*aggs).first().asDict()
+    result["labels"]={}
+    for name in ["preferred_weekday","preferred_quarter"]:
+        if name in profile.columns:
+            result["labels"][name]=[r.asDict() for r in profile.groupBy(name).count().orderBy(F.col(name).asc_nulls_first()).collect()]
     return result
 
 
@@ -139,13 +189,14 @@ def main():
     try:
         customers = spark.read.parquet(f"{args.input}/customers")
         transactions = spark.read.parquet(f"{args.input}/transactions")
-        profile = build_profile(customers, transactions, str(args.cutoff)).cache()
+        profile = build_profile(customers, transactions, str(args.cutoff)).persist(StorageLevel.DISK_ONLY)
         print(validate_profile(profile, customers, args.expected_customers, args.expected_cold), flush=True)
         profile.write.mode("errorifexists").parquet(args.output)
         saved = spark.read.parquet(args.output)
         print(validate_profile(saved, customers, args.expected_customers, args.expected_cold), flush=True)
         if args.report:
             report = {"input": args.input, "output": args.output, "cutoff": str(args.cutoff),
+                      "schema_version": "nbt_cp2_34_v1", "columns": profile.columns,
                       "spark_version": spark.version, "calendar_basis": "calendar_quarter", **describe_profile(profile)}
             with Path(args.report).open("x", encoding="utf-8") as stream:
                 json.dump(report, stream, ensure_ascii=False, indent=2, default=str)

@@ -2,6 +2,8 @@
 
 Mã dựng và đánh giá: `src/evaluate_nbt.py`. Đầu vào là Silver đầy đủ và hồ sơ CP2 ngày 28/7/2020. Các phép thử mô tả **độ ổn định của thuộc tính**, chưa phải đánh giá dự đoán ngày mua tiếp theo.
 
+**Phạm vi:** kết quả dưới đây thuộc bộ thuộc tính thử nghiệm cũ, gồm nhãn thứ/quý đứng đầu. CP2 hiện chốt 34 cột, không lưu các nhãn/tỷ trọng đứng đầu; vẫn lưu số đếm theo lịch và bổ sung last_gap_days. Kết quả cũ chưa đánh giá đầy đủ bộ 34 cột. Xem [CP2](profile_nbt.md).
+
 ## Thiết kế phép thử
 
 | Mục | Quy ước |

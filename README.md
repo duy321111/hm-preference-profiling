@@ -116,7 +116,15 @@ docker compose -f compose.spark.yaml down
 
 ## Hồ sơ thời điểm mua (M2 — Duy)
 
-Job `src/profile_nbt.py` tạo hồ sơ theo **quý lịch** (Q1: 1–3, Q2: 4–6, Q3: 7–9, Q4: 10–12), kèm tần suất, lần mua cuối và nhịp mua. Đã tính lại CP2/CP3 theo quý bằng Spark 3.5.7. Xem [CP2](docs/profile_nbt.md), [CP3](docs/nbt_cp3.md), [notebook](notebooks/profile_nbt_duy.ipynb). Quý cá nhân kém mốc chung 5,27 điểm phần trăm giữa hai kỳ; giữ cột trong bảng ứng viên, chưa chọn làm thuộc tính bền vững dùng chính.
+CP2 đã chốt **34 cột**: 2 định danh, 5 mức mua, 4 lịch sử/nhịp mua, 23 số đếm theo thứ/tháng/quý. Bao gồm last_gap_days giữa hai ngày mua gần nhất. Xem [định nghĩa CP2](docs/profile_nbt.md) và [notebook](notebooks/profile_nbt_duy.ipynb). Các kết quả [CP3 cũ](docs/nbt_cp3.md) được giữ riêng để tham chiếu, chưa đánh giá đầy đủ bộ 34 cột mới.
+
+[CP3 cho bộ 34 cột](docs/nbt_cp3_34.md) đã đối chiếu đầy đủ CP2, tính **11 snapshot, 8 mốc đầu dùng chung để so sau đúng 30 và 90 ngày** (16 cặp) bằng SQL; pipeline Spark được kiểm chứng riêng trên mẫu cố định 10.000 khách. Dữ liệu dùng từ 20/9/2018 đến cutoff 28/7/2020, mỗi profile chỉ nhìn đến ngày chốt của nó. Có [CSV theo nhóm khách](docs/nbt_cp3_34_drift.csv) và [metrics JSON](docs/nbt_cp3_34_metrics.json). Không phát hiện lỗi trong các phép thử đã chạy; nhịp mua biến động mạnh hơn ở nhóm ít lịch sử, chưa kết luận mọi thuộc tính là thói quen bền vững.
+
+Bản trình bày cho review: [HTML có 15 biểu đồ nhúng và phóng to](docs/nbt_cp3_34.html), tách phần CP2 mô tả phân bố và phần CP3 so thời gian. Dùng trục thường, ghi rõ các nhóm giá trị và ngày chốt. Có [CSV phân bố](docs/nbt_cp3_34_distributions.csv) và [CSV box plot](docs/nbt_cp3_34_boxplots.csv), bao gồm cả P99/Max để kiểm tra đuôi phân bố.
+
+[Notebook CP2/CP3 hiện tại](notebooks/profile_nbt_duy.ipynb) đã nhúng đủ 15 hình và có 5 ô kiểm tra số tổng hợp đã chạy. [Notebook trước khi cập nhật](notebooks/archive/profile_nbt_duy_legacy_before_cp3_34.ipynb) giữ nguyên 67 ô cũ để tham khảo; không dùng schema/kết luận CP3 cũ cho bộ 34 cột hiện tại.
+
+Bản so cuối tháng trước khi đổi sang đúng 30/90 ngày được giữ tại [HTML tham chiếu](docs/archive/cp3_34_calendar_v1/nbt_cp3_34.html) và [notebook tham chiếu](notebooks/archive/profile_nbt_duy_cp3_calendar_v1.ipynb). Đầu ra tính mới: `spark_output/cp3_34_30_90_v2/`.
 
 ## Kiểm tra PySpark cục bộ (tùy chọn)
 

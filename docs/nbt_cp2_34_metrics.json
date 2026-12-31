@@ -1,0 +1,271 @@
+{
+  "schema_version": "nbt_cp2_34_v1",
+  "input": "/output/silver",
+  "output": "/output/profile_nbt_34_20200728",
+  "cutoff": "2020-07-28",
+  "spark_version": "3.5.7",
+  "calendar_basis": "calendar_quarter",
+  "columns": [
+    "customer_id",
+    "cutoff_date",
+    "purchase_days_30d",
+    "purchase_days_90d",
+    "purchase_days_365d",
+    "purchase_days_all",
+    "last_purchase_date",
+    "first_purchase_date",
+    "median_gap_days",
+    "gap_cv",
+    "last_gap_days",
+    "purchase_days_weekday_01_365d",
+    "purchase_days_weekday_02_365d",
+    "purchase_days_weekday_03_365d",
+    "purchase_days_weekday_04_365d",
+    "purchase_days_weekday_05_365d",
+    "purchase_days_weekday_06_365d",
+    "purchase_days_weekday_07_365d",
+    "purchase_days_month_01_365d",
+    "purchase_days_month_02_365d",
+    "purchase_days_month_03_365d",
+    "purchase_days_month_04_365d",
+    "purchase_days_month_05_365d",
+    "purchase_days_month_06_365d",
+    "purchase_days_month_07_365d",
+    "purchase_days_month_08_365d",
+    "purchase_days_month_09_365d",
+    "purchase_days_month_10_365d",
+    "purchase_days_month_11_365d",
+    "purchase_days_month_12_365d",
+    "purchase_days_quarter_01_365d",
+    "purchase_days_quarter_02_365d",
+    "purchase_days_quarter_03_365d",
+    "purchase_days_quarter_04_365d"
+  ],
+  "legacy_columns": [
+    "customer_id",
+    "purchase_days_all",
+    "purchase_days_365d",
+    "last_purchase_date",
+    "median_gap_days",
+    "cutoff_date",
+    "purchase_days_30d",
+    "purchase_days_90d",
+    "first_purchase_date",
+    "purchase_days_weekday_01_365d",
+    "purchase_days_weekday_02_365d",
+    "purchase_days_weekday_03_365d",
+    "purchase_days_weekday_04_365d",
+    "purchase_days_weekday_05_365d",
+    "purchase_days_weekday_06_365d",
+    "purchase_days_weekday_07_365d",
+    "purchase_days_month_01_365d",
+    "purchase_days_month_02_365d",
+    "purchase_days_month_03_365d",
+    "purchase_days_month_04_365d",
+    "purchase_days_month_05_365d",
+    "purchase_days_month_06_365d",
+    "purchase_days_month_07_365d",
+    "purchase_days_month_08_365d",
+    "purchase_days_month_09_365d",
+    "purchase_days_month_10_365d",
+    "purchase_days_month_11_365d",
+    "purchase_days_month_12_365d",
+    "purchase_days_quarter_01_365d",
+    "purchase_days_quarter_02_365d",
+    "purchase_days_quarter_03_365d",
+    "purchase_days_quarter_04_365d",
+    "gap_cv"
+  ],
+  "legacy_values_unchanged": true,
+  "validation": {
+    "customers": 1371980,
+    "cold_customers": 52577
+  },
+  "customers": 1371980,
+  "latest_purchase_date": "2020-07-28",
+  "last_purchase_date_non_null": 1319403,
+  "inactive_365d": 336100,
+  "one_or_two_purchase_days": 617078,
+  "first_purchase_date_non_null": 1319403,
+  "purchase_days_30d_non_null": 1371980,
+  "purchase_days_30d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_90d_non_null": 1371980,
+  "purchase_days_90d_p10_p50_p90": [
+    0,
+    0,
+    3
+  ],
+  "purchase_days_365d_non_null": 1371980,
+  "purchase_days_365d_p10_p50_p90": [
+    0,
+    1,
+    8
+  ],
+  "purchase_days_all_non_null": 1371980,
+  "purchase_days_all_p10_p50_p90": [
+    1,
+    3,
+    16
+  ],
+  "median_gap_days_non_null": 702325,
+  "median_gap_days_p10_p50_p90": [
+    12.0,
+    38.0,
+    133.0
+  ],
+  "gap_cv_non_null": 702325,
+  "gap_cv_p10_p50_p90": [
+    0.45588235294117646,
+    0.873400238902927,
+    1.28653030404522
+  ],
+  "last_gap_days_non_null": 883060,
+  "last_gap_days_p10_p50_p90": [
+    4,
+    45,
+    248
+  ],
+  "purchase_days_weekday_01_365d_non_null": 1371980,
+  "purchase_days_weekday_01_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_weekday_02_365d_non_null": 1371980,
+  "purchase_days_weekday_02_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_weekday_03_365d_non_null": 1371980,
+  "purchase_days_weekday_03_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_weekday_04_365d_non_null": 1371980,
+  "purchase_days_weekday_04_365d_p10_p50_p90": [
+    0,
+    0,
+    2
+  ],
+  "purchase_days_weekday_05_365d_non_null": 1371980,
+  "purchase_days_weekday_05_365d_p10_p50_p90": [
+    0,
+    0,
+    2
+  ],
+  "purchase_days_weekday_06_365d_non_null": 1371980,
+  "purchase_days_weekday_06_365d_p10_p50_p90": [
+    0,
+    0,
+    2
+  ],
+  "purchase_days_weekday_07_365d_non_null": 1371980,
+  "purchase_days_weekday_07_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_01_365d_non_null": 1371980,
+  "purchase_days_month_01_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_02_365d_non_null": 1371980,
+  "purchase_days_month_02_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_03_365d_non_null": 1371980,
+  "purchase_days_month_03_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_04_365d_non_null": 1371980,
+  "purchase_days_month_04_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_05_365d_non_null": 1371980,
+  "purchase_days_month_05_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_06_365d_non_null": 1371980,
+  "purchase_days_month_06_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_07_365d_non_null": 1371980,
+  "purchase_days_month_07_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_08_365d_non_null": 1371980,
+  "purchase_days_month_08_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_09_365d_non_null": 1371980,
+  "purchase_days_month_09_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_10_365d_non_null": 1371980,
+  "purchase_days_month_10_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_11_365d_non_null": 1371980,
+  "purchase_days_month_11_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_month_12_365d_non_null": 1371980,
+  "purchase_days_month_12_365d_p10_p50_p90": [
+    0,
+    0,
+    1
+  ],
+  "purchase_days_quarter_01_365d_non_null": 1371980,
+  "purchase_days_quarter_01_365d_p10_p50_p90": [
+    0,
+    0,
+    2
+  ],
+  "purchase_days_quarter_02_365d_non_null": 1371980,
+  "purchase_days_quarter_02_365d_p10_p50_p90": [
+    0,
+    0,
+    3
+  ],
+  "purchase_days_quarter_03_365d_non_null": 1371980,
+  "purchase_days_quarter_03_365d_p10_p50_p90": [
+    0,
+    0,
+    2
+  ],
+  "purchase_days_quarter_04_365d_non_null": 1371980,
+  "purchase_days_quarter_04_365d_p10_p50_p90": [
+    0,
+    0,
+    3
+  ],
+  "labels": {}
+}
