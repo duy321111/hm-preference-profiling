@@ -16,7 +16,7 @@ Lý do chọn các thuộc tính nằm ở mục 9 của [bản khảo sát M1](
 
 | Người | Chiều | Bảng nộp | Việc chung | Review bài của | Đóng góp vào hồ sơ |
 |---|---|---|---|---|---|
-| Huy | Cái gì, giá nào | `profile_nbp` | Chốt quy ước, đưa code mẫu cho hai bạn | Duy | Cho biết khách thường mua loại hàng nào, màu gì và ở mức giá nào. |
+| Huy | Cái gì, giá nào | `profile_nbp` | Chốt quy ước, đưa code mẫu cho hai bạn | Duy | Cho biết khách thường mua nhóm hàng nào và màu gì. Mức giá tạm bỏ từ 30/12, xem ghi chú dưới bảng checkpoint. |
 | Phát | Ở đâu, mua lúc giá thấp | `profile_nbc` | Ghép ba bảng thành một | Huy | Cho biết khách mua ở kênh nào và giá đã mua thấp hơn mức cao nhất bao nhiêu. |
 | Duy | Khi nào | `profile_nbt` | Gộp từ điển cột | Phát | Cho biết khách mua thường xuyên đến đâu và lần gần nhất là khi nào. |
 
@@ -33,6 +33,8 @@ CP1 thống nhất cách đọc và tính hồ sơ. CP2–CP3 tạo bảng và k
 | CP5. Gộp | Chiều thứ Năm 31/12 | Chạy lại từ đầu ra một bảng, một từ điển cột, mỗi người giảng lại phần của người mình review |
 
 **Nếu trễ, lo xong sáu thuộc tính này trước:** nhóm hàng, màu, mức giá trung bình, tỷ lệ mua online, số ngày mua trong 365 ngày, ngày mua cuối. Đề bài đòi ít nhất 5 thuộc tính, và sáu cái này phủ đủ cả bốn chiều.
+
+**Cập nhật 30/12, bảng của Huy còn 9 cột (Phương án A):** theo góp ý của mentor, `profile_nbp` chỉ giữ nhóm hàng và màu, mỗi thứ tối đa ba nhãn đầu kèm tỷ trọng. Tạm bỏ "mức giá trung bình", nhánh hàng và loại món. Năm thuộc tính còn lại ở trên vẫn đủ mức tối thiểu của đề bài, và chiều giá còn `avg_below_peak` của Phát. Đề bài có nhắc "price band trung bình", nên nhóm đang chờ mentor xác nhận có cần thêm lại `price_level` không. Lý do và số liệu ở [profile_nbp.md](../../docs/profile_nbp.md#giữ-hay-bỏ-từng-thuộc-tính).
 
 ## Quy ước (đề xuất, chốt ở CP1)
 
@@ -61,9 +63,9 @@ Trong các kết quả dưới đây, **điểm phần trăm** là hiệu giữa
 
 | Việc | Quy ước | Ví dụ | Lý do và tác dụng |
 | --- | --- | --- | --- |
-| Nhóm hàng, màu, loại món | Đếm lượt mua theo từng giá trị rồi lưu giá trị đứng đầu và tỷ trọng của nó. Mỗi lượt là một tổ hợp khách, mã món và ngày như định nghĩa ở trên | Trong 4 lượt mua có 3 lượt mua món đen và 1 lượt mua món trắng. Màu đứng đầu là đen, chiếm 3/4 = 75% | Nhãn cho biết khách mua gì nhiều nhất. Tỷ trọng phân biệt khách mua đen 75% với khách mua đen 100%. |
+| Nhóm hàng, màu | Đếm lượt mua theo từng giá trị rồi lưu tối đa ba giá trị đứng đầu và tỷ trọng của từng giá trị. Mỗi lượt là một tổ hợp khách, mã món và ngày như định nghĩa ở trên | Trong 4 lượt mua có 3 lượt mua món đen và 1 lượt mua món trắng. Màu đứng đầu là đen, chiếm 3/4 = 75% | Nhãn cho biết khách mua gì nhiều nhất. Tỷ trọng phân biệt khách mua đen 75% với khách mua đen 100%. |
 | Kênh: `online_share` | Số ngày mua online chia cho (số ngày online + số ngày ở cửa hàng). Ngày mua cả hai kênh thì mỗi kênh tính một | Thứ Hai mua ở cả hai kênh, thứ Ba chỉ mua online. Có 2 ngày online và 1 ngày cửa hàng, nên `online_share = 2/3` | Đếm theo ngày để một lần mua nhiều món không lấn át các ngày khác. Tỷ lệ 2/3 cho thấy khách có nhiều ngày mua online hơn ngày mua tại cửa hàng. |
-| Khách hay mua mức giá nào: `price_level` | So giá với món cùng loại, chia thành thấp = 1, vừa = 2, cao = 3, rồi lấy trung bình các lượt. Ghi rõ cột phân loại món và hai ngưỡng tách ba mức trong từ điển cột | 2 lượt thấp, 1 vừa, 1 cao: (1 + 1 + 2 + 3) / 4 = 1,75 | So trong cùng loại món để biết khách thường mua ở mức thấp, vừa hay cao của loại đó. Ví dụ, áo khoác giá thấp vẫn có thể đắt hơn áo thun. |
+| Khách hay mua mức giá nào: `price_level` (tạm bỏ từ 30/12) | So giá với món cùng loại, chia thành thấp = 1, vừa = 2, cao = 3, rồi lấy trung bình các lượt. Ghi rõ cột phân loại món và hai ngưỡng tách ba mức trong từ điển cột | 2 lượt thấp, 1 vừa, 1 cao: (1 + 1 + 2 + 3) / 4 = 1,75 | So trong cùng loại món để biết khách thường mua ở mức thấp, vừa hay cao của loại đó. Ví dụ, áo khoác giá thấp vẫn có thể đắt hơn áo thun. |
 | Khách có hay mua lúc giá thấp: `avg_below_peak` | Với mỗi lượt mua, lấy (giá cao nhất của cùng `article_id` − giá đã mua) / giá cao nhất. Tính giá cao nhất đến hết ngày chốt, rồi lấy trung bình các tỷ lệ theo khách | Nếu giá cao nhất của món đến ngày chốt là 100 và khách mua hai lượt với giá 100 và 80, hai mức chênh là 0% và 20%, trung bình 10% | So với giá cao nhất từng thấy của cùng món để mô tả mức giá khách đã trả. Kết quả 10% nghĩa là khách trả thấp hơn mốc này trung bình 10%. |
 
 M1 ghi tỷ lệ dự đoán kênh đúng 75,8% khi đếm ngày mua và 74,2% khi đếm món. Cần đối chiếu kỳ đánh giá và cách xử lý ngày mua ở cả hai kênh.
@@ -72,9 +74,9 @@ M1 ghi tỷ lệ dự đoán kênh đúng 75,8% khi đếm ngày mua và 74,2% k
 
 | Cột | Nếu bằng nhau thì chọn | Ví dụ | Lý do và tác dụng |
 | --- | --- | --- | --- |
-| Nhóm hàng, màu, loại món | Giá trị được mua nhiều hơn trên toàn bộ khách trong kỳ | Khách mua đen và trắng mỗi màu 3 lượt. Nếu toàn bộ khách mua đen nhiều hơn trắng, ghi đen. | Dùng độ phổ biến chung để chọn nhãn đứng đầu khi số lượt cá nhân bằng nhau. Hồ sơ vẫn giữ tỷ trọng đen 50% và trắng 50% để thể hiện hai màu ngang nhau. |
+| Nhóm hàng, màu | Giá trị được mua nhiều hơn trên toàn bộ khách trong kỳ | Khách mua đen và trắng mỗi màu 3 lượt. Nếu toàn bộ khách mua đen nhiều hơn trắng, ghi đen. | Dùng độ phổ biến chung để chọn nhãn đứng đầu khi số lượt cá nhân bằng nhau. Hồ sơ vẫn giữ tỷ trọng đen 50% và trắng 50% để thể hiện hai màu ngang nhau. |
 | Kênh hay dùng | Kênh khách dùng vào ngày mua cuối. Nếu hôm đó mua cả hai kênh, ghi online. | Số ngày mua hai kênh bằng nhau. Ngày cuối chỉ mua ở cửa hàng thì ghi cửa hàng. | Dùng ngày mua cuối để ghi một kênh khi số ngày mua hòa. Hồ sơ vẫn giữ số ngày mua ở từng kênh để người đọc thấy mức sử dụng ngang nhau. |
-| Mức giá | Ghi `mixed` nếu hai hoặc ba mức đứng đầu có cùng số lượt. Có 173.786 khách như vậy, 13,2% số khách đã mua. | 3 lượt giá thấp và 3 lượt giá vừa thì `price_band = mixed`, còn `price_level = 1,5`. | Nhãn `mixed` cho biết khách có nhiều mức giá cùng đứng đầu. `price_level = 1,5` vẫn cho biết mức trung bình nằm giữa thấp và vừa. |
+| Mức giá (tạm bỏ từ 30/12) | Ghi `mixed` nếu hai hoặc ba mức đứng đầu có cùng số lượt. Có 173.786 khách như vậy, 13,2% số khách đã mua. | 3 lượt giá thấp và 3 lượt giá vừa thì `price_band = mixed`, còn `price_level = 1,5`. | Nhãn `mixed` cho biết khách có nhiều mức giá cùng đứng đầu. `price_level = 1,5` vẫn cho biết mức trung bình nằm giữa thấp và vừa. |
 
 M1 ghi mức cải thiện 0,7–0,8 điểm phần trăm so với chọn theo chữ cái, 0,4–1,2 điểm so với chọn theo lần mua gần nhất, và 0,3–0,7 điểm so với luôn chọn online khi hòa kênh. Cần đối chiếu phép thử gốc để xác nhận cách chấm.
 
