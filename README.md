@@ -78,6 +78,8 @@ Script khởi động [cluster](compose.spark.yaml), chờ tối đa 90 giây ch
 
 `query` và `checks` là hai bước tùy chọn. Để thử với bộ dữ liệu nhỏ, chạy `ingest` rồi `clean` và `query` riêng.
 
+Để ghép ba profile thành snapshot theo ngày chốt và ghi metadata kiểm tra, xem [hướng dẫn snapshot](docs/customer_snapshot.md). Đây là job riêng, chạy sau khi ba profile cùng ngày đã được tạo và thống nhất.
+
 ### Vị trí dữ liệu và cách chạy lại
 
 | Tầng | Trên máy | Trong container | Nội dung |

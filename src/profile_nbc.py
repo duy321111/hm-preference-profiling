@@ -17,6 +17,15 @@ EXTRA = ["both_days", "channel_pairs", "channel_switch_rate",
          "online_share_delta_90d", "below_peak_10_share"]
 
 
+def _cutoff_date(value):
+    """Nhận ngày chốt dưới dạng date hoặc chuỗi ISO YYYY-MM-DD."""
+    if isinstance(value, str):
+        return date.fromisoformat(value)
+    if type(value) is not date:
+        raise ValueError("Ngày chốt phải là date hoặc chuỗi YYYY-MM-DD.")
+    return value
+
+
 def read_table(spark, path):
     """Đọc file hoặc thư mục Parquet cục bộ, kể cả Windows thiếu winutils."""
     path = Path(path).resolve()
@@ -27,6 +36,7 @@ def read_table(spark, path):
 
 
 def history_until(transactions, cutoff=CUTOFF):
+    cutoff = _cutoff_date(cutoff)
     return (transactions.where(F.col("t_dat") <= F.lit(cutoff))
             .select("customer_id", "article_id", "t_dat", "sales_channel_id", "price"))
 
@@ -58,6 +68,7 @@ def purchase_days(history):
 
 
 def summarize_days(days, cutoff=CUTOFF):
+    cutoff = _cutoff_date(cutoff)
     order = Window.partitionBy("customer_id").orderBy("t_dat")
     days = days.withColumn("prev", F.lag("channel").over(order))
     # Hai ngày mua liền kề đều phải có đúng một kênh. Không nối tắt qua ngày both.
@@ -100,6 +111,7 @@ def summarize_days(days, cutoff=CUTOFF):
 
 def build_profile(customers, transactions, cutoff=CUTOFF):
     """Hai cột bắt đầu bằng _ chỉ phục vụ kiểm tra, bỏ trước khi bàn giao."""
+    cutoff = _cutoff_date(cutoff)
     history = history_until(transactions, cutoff)
     metrics = summarize_days(purchase_days(history), cutoff)
     return (
@@ -111,6 +123,7 @@ def build_profile(customers, transactions, cutoff=CUTOFF):
 
 def score_recent(profile, transactions, cutoff=CUTOFF):
     """Chỉ dùng 28 ngày tiếp theo để chấm. Loại ngày đích có cả hai kênh."""
+    cutoff = _cutoff_date(cutoff)
     future = transactions.filter(
         F.col("t_dat").between(cutoff + timedelta(days=1), cutoff + timedelta(days=28))
     )
@@ -164,23 +177,45 @@ def save_exploration(draft, destination):
     return saved
 
 
-def write_gold(analysis_file, gold_dir):
-    """Tách 8 cột bàn giao từ kết quả PySpark đã kiểm tra trên Silver H&M."""
+def write_gold(analysis_file, gold_dir, cutoff=CUTOFF, customers_path=None):
+    """Ghi 8 cột NBC, kiểm tra ngày chốt và quy tắc khách chưa mua.
+
+    Khi cung cấp customers_path (file hoặc thư mục Parquet nguồn Silver),
+    kiểm tra thêm tập customer_id của hồ sơ khớp hoàn toàn với bảng khách.
+    Nếu không cung cấp nguồn, chỉ kiểm tra khóa có mặt và không trùng, không
+    thể khẳng định hồ sơ đã đủ tất cả khách.
+    """
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
 
+    cutoff = _cutoff_date(cutoff)
     table = pq.read_table(analysis_file, columns=KEYS + CORE)
-    if table.num_rows != 1_371_980 or pc.count_distinct(table["customer_id"]).as_py() != table.num_rows:
-        raise ValueError("Danh sách khách bị thiếu, trùng hoặc có mã NULL.")
+    if not table.num_rows:
+        raise ValueError("Hồ sơ NBC không có dòng.")
+
+    def check_ids(ids, label):
+        if (ids.null_count or
+                pc.any(pc.equal(pc.utf8_trim_whitespace(ids), "")).as_py() or
+                pc.count_distinct(ids).as_py() != len(ids)):
+            raise ValueError(f"{label}: mã khách bị thiếu, rỗng hoặc trùng.")
+
+    ids = table["customer_id"]
+    check_ids(ids, "Hồ sơ NBC")
+    if customers_path is not None:
+        expected = pq.read_table(customers_path, columns=["customer_id"])["customer_id"]
+        if not len(expected):
+            raise ValueError("Bảng khách hàng nguồn không có dòng.")
+        check_ids(expected, "Bảng khách hàng nguồn")
+        if (len(ids) != len(expected) or
+                not pc.all(pc.is_in(ids, value_set=expected)).as_py()):
+            raise ValueError("Tập khách trong NBC không khớp bảng khách hàng nguồn.")
     dates = table["cutoff_date"]
-    if dates.null_count or not pc.all(pc.equal(dates, CUTOFF)).as_py():
+    if dates.null_count or not pc.all(pc.equal(dates, cutoff)).as_py():
         raise ValueError("Sai ngày chốt hồ sơ NBC.")
     for name in ("store_days", "online_days"):
         if table[name].null_count or pc.min(table[name]).as_py() < 0:
             raise ValueError(f"Số ngày không hợp lệ ở {name}")
     cold = pc.equal(pc.add(table["store_days"], table["online_days"]), 0)
-    if pc.sum(cold).as_py() != 52_577:
-        raise ValueError("Sai số khách chưa có lịch sử.")
     for name in CORE[2:]:
         if not pc.all(pc.equal(pc.is_null(table[name]), cold)).as_py():
             raise ValueError(f"Giá trị trống không khớp lịch sử mua ở {name}")
