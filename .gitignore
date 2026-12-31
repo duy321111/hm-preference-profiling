@@ -38,3 +38,6 @@ Thumbs.db
 /src/duy_nbt_build.py
 
 /docs/figures/nbt_cp3_34_30_90/*.png
+
+# Legacy NBT plots kept locally only
+/docs/figures/nbt_cp3/
