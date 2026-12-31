@@ -126,6 +126,10 @@ Bản trình bày cho review: [HTML có 15 biểu đồ nhúng và phóng to](do
 
 Bản so cuối tháng trước khi đổi sang đúng 30/90 ngày được giữ tại [HTML tham chiếu](docs/archive/cp3_34_calendar_v1/nbt_cp3_34.html) và [notebook tham chiếu](notebooks/archive/profile_nbt_duy_cp3_calendar_v1.ipynb). Đầu ra tính mới: `spark_output/cp3_34_30_90_v2/`.
 
+## Hồ sơ món và mức giá (M2, Huy)
+
+Job `src/profile_nbp.py` tạo bảng một dòng mỗi khách từ Silver: nhóm hàng, nhánh hàng, màu, loại món hay mua, và mức giá so với món cùng loại. Xem [cách tính, định nghĩa cột và lệnh chạy](docs/profile_nbp.md).
+
 ## Kiểm tra PySpark cục bộ (tùy chọn)
 
 Yêu cầu: **Python >= 3.10** và **Java (OpenJDK 17)**.
