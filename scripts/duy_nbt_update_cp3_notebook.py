@@ -9,7 +9,7 @@ import hashlib
 import json
 import platform
 import re
-from cp3_config import RUN_NAME,FIGURE_SUBDIR
+from duy_nbt_cp3_config import RUN_NAME,FIGURE_SUBDIR
 from pathlib import Path
 
 from IPython.core.interactiveshell import InteractiveShell
@@ -44,9 +44,7 @@ def main():
     opening=('\n\nNotebook hiện tại dùng bộ **34 cột**, dữ liệu tổng hợp đã kiểm chứng và **15 biểu đồ nhúng**. '
         'Mở file là xem được hình; không cần chạy Spark hay có các PNG bên cạnh. Các ô Python nhỏ đọc số tổng hợp '
         'và đối chiếu số liệu, không chạy lại pipeline lớn.\n\n'
-        'Bản notebook trước khi cập nhật được giữ nguyên tại '
-        '[archive/profile_nbt_duy_legacy_before_cp3_34.ipynb](archive/profile_nbt_duy_legacy_before_cp3_34.ipynb). '
-        'Bản tham khảo đó có schema/CP3 cũ; không dùng kết luận ở đó cho bộ 34 cột hiện tại.\n\n')
+        'Notebook này chỉ trình bày kết quả CP2/CP3 hiện tại.\n\n')
     title,rest=source.split('\n',1)
     source=title+opening+rest
 
@@ -193,7 +191,7 @@ import sys
 
 RUN_REBUILD_VISUALS = False
 if RUN_REBUILD_VISUALS:
-    for script in ["plot_cp3_distributions.py", "report_cp3_snapshots.py", "update_cp3_notebook.py"]:
+    for script in ["duy_nbt_plot_cp3_distributions.py", "duy_nbt_report_cp3_snapshots.py", "duy_nbt_update_cp3_notebook.py"]:
         subprocess.run([sys.executable, str(root / "scripts" / script)], cwd=root, check=True)
 else:
     print("Đang dùng 15 hình nhúng đã kiểm chứng. Bật RUN_REBUILD_VISUALS khi muốn cập nhật từ dữ liệu trên máy.")''')

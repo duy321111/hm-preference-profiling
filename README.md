@@ -122,9 +122,8 @@ CP2 đã chốt **34 cột**: 2 định danh, 5 mức mua, 4 lịch sử/nhịp 
 
 Bản trình bày cho review: [HTML có 15 biểu đồ nhúng và phóng to](docs/nbt_cp3_34.html), tách phần CP2 mô tả phân bố và phần CP3 so thời gian. Dùng trục thường, ghi rõ các nhóm giá trị và ngày chốt. Có [CSV phân bố](docs/nbt_cp3_34_distributions.csv) và [CSV box plot](docs/nbt_cp3_34_boxplots.csv), bao gồm cả P99/Max để kiểm tra đuôi phân bố.
 
-[Notebook CP2/CP3 hiện tại](notebooks/profile_nbt_duy.ipynb) đã nhúng đủ 15 hình và có 5 ô kiểm tra số tổng hợp đã chạy. [Notebook trước khi cập nhật](notebooks/archive/profile_nbt_duy_legacy_before_cp3_34.ipynb) giữ nguyên 67 ô cũ để tham khảo; không dùng schema/kết luận CP3 cũ cho bộ 34 cột hiện tại.
+[Notebook CP2/CP3 hiện tại](notebooks/profile_nbt_duy.ipynb) đã nhúng đủ 15 hình và có 5 ô kiểm tra số tổng hợp đã chạy. Các bản lưu trữ chỉ giữ cục bộ, không đưa lên Git.
 
-Bản so cuối tháng trước khi đổi sang đúng 30/90 ngày được giữ tại [HTML tham chiếu](docs/archive/cp3_34_calendar_v1/nbt_cp3_34.html) và [notebook tham chiếu](notebooks/archive/profile_nbt_duy_cp3_calendar_v1.ipynb). Đầu ra tính mới: `spark_output/cp3_34_30_90_v2/`.
 
 ## Hồ sơ món và mức giá (M2, Huy)
 

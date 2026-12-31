@@ -3,7 +3,7 @@
 All customers are retained; only aggregate metrics leave spark_output.
 Existing successful snapshots can be reused to resume a run.
 The optional main retains the calendar v1 run; exact 30/90-day v2 uses
-scripts/calculate_cp3_sql.py. Shared comparison helpers support both runs.
+scripts/duy_nbt_calculate_cp3_sql.py. Shared comparison helpers support both runs.
 """
 import argparse
 import json
@@ -13,13 +13,9 @@ from pathlib import Path
 from pyspark import StorageLevel
 from pyspark.sql import functions as F
 
-from profile_nbt import build_profile, validate_profile
-from profile_nbt_details import CALENDARS, PROFILE_COLUMNS
+from duy_nbt_profile import build_profile, validate_profile
+from duy_nbt_details import CALENDARS, PROFILE_COLUMNS
 from spark_session import create_spark
-
-CUTOFFS = ["2019-09-30", "2019-10-31", "2019-11-30", "2019-12-31",
-           "2020-01-31", "2020-02-29", "2020-03-31", "2020-04-30",
-           "2020-05-31", "2020-06-30"]
 
 
 def compare_values(left, right):
@@ -93,73 +89,3 @@ def drift(a, b, start, end):
               "overall": summarize([])[0], "by_history_activity": summarize(["history_group", "activity"])}
     frame.unpersist()
     return result
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default="/output/silver")
-    parser.add_argument("--output", default="/output/cp3_34_snapshots_v1")
-    args = parser.parse_args()
-    root = Path(args.output)
-    root.mkdir(exist_ok=True, parents=True)
-    spark = create_spark("cp3-approved-34-snapshots", "ERROR")
-    try:
-        customers = spark.read.parquet(args.input+"/customers").select("customer_id").cache()
-        # Duplicate transaction lines add no information to approved CP2.
-        transactions = (spark.read.parquet(args.input+"/transactions")
-                        .select("customer_id", F.to_date("t_dat").alias("t_dat"))
-                        .dropDuplicates().persist(StorageLevel.DISK_ONLY))
-        source = transactions.agg(F.min("t_dat").alias("min_date"), F.max("t_dat").alias("max_date"),
-                                  F.count("*").alias("unique_purchase_days")).first().asDict()
-        report = {"schema_version": "cp3_34_snapshots_v1", "spark_version": spark.version,
-                  "source": source, "cutoffs": CUTOFFS, "cv_comparison_tolerance": 1e-10,
-                  "coverage": {}, "validation": {}, "leakage": {}, "monthly": [], "quarterly": []}
-
-        def save():
-            (root/"metrics.json").write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-
-        for cutoff in CUTOFFS:
-            path = root/cutoff
-            if not (path/"_SUCCESS").exists():
-                build_profile(customers, transactions, cutoff).write.mode("errorifexists").parquet(str(path))
-            profile = spark.read.parquet(str(path)).persist(StorageLevel.DISK_ONLY)
-            report["validation"][cutoff] = {**validate_profile(profile, customers), "assertions_passed": True}
-            report["coverage"][cutoff] = coverage(profile)
-            if cutoff in ("2019-12-31", "2020-03-31"):
-                truncated = build_profile(customers, transactions.where(F.col("t_dat") <= F.lit(cutoff)), cutoff)
-                report["leakage"][cutoff] = compare_values(profile, truncated)
-                print("LEAKAGE", cutoff, report["leakage"][cutoff], flush=True)
-            profile.unpersist()
-            save()
-            print("SNAPSHOT_DONE", cutoff, flush=True)
-
-        # Real full transaction input vs its deduplicated equivalent at final CP2 cutoff.
-        final = spark.read.parquet("/output/profile_nbt_34_20200728")
-        rebuilt = build_profile(customers, transactions, "2020-07-28")
-        report["saved_cp2_vs_rebuilt"] = compare_values(final, rebuilt)
-        report["saved_cp2_validation"] = validate_profile(final, customers)
-        save()
-
-        for lag, label in [(1, "monthly"), (3, "quarterly")]:
-            for i in range(lag, len(CUTOFFS)):
-                start, end = CUTOFFS[i-lag], CUTOFFS[i]
-                a = spark.read.parquet(str(root/start))
-                b = spark.read.parquet(str(root/end))
-                result = drift(a, b, start, end)
-                report[label].append(result)
-                save()
-                print("DRIFT_DONE", label, start, end, flush=True)
-
-        # An adversarial future purchase for every customer; even cold customers must stay cold.
-        cutoff = "2020-03-31"
-        future = customers.select("customer_id", F.lit(date(2020, 4, 1)).alias("t_dat"))
-        injected = build_profile(customers, transactions.unionByName(future), cutoff)
-        report["injected_future"] = compare_values(spark.read.parquet(str(root/cutoff)), injected)
-        save()
-        print("CP3_SNAPSHOTS_COMPLETED", flush=True)
-    finally:
-        spark.stop()
-
-
-if __name__ == "__main__":
-    main()

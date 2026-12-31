@@ -3,9 +3,9 @@ import csv
 import json
 import re
 from pathlib import Path
-from cp3_report_html import render_report
-from cp3_config import RUN_DIR,CUTOFFS,BASELINES,COMPARISONS
-from cp3_mentor_conclusions import mentor_conclusions
+from duy_nbt_cp3_report_html import render_report
+from duy_nbt_cp3_config import RUN_DIR,CUTOFFS,BASELINES,COMPARISONS
+from duy_nbt_cp3_mentor_conclusions import mentor_conclusions
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = RUN_DIR
@@ -163,22 +163,22 @@ def main():
         'đã quan sát, chưa tách ảnh hưởng cơ hội lịch và thay đổi sở thích.',
         '- Tính đúng được kiểm chứng trong Silver; không chứng minh nguồn đã thu đủ giao dịch thực tế.', '',
         '## Tái lập', '',
-        'Mã chạy toàn bộ: `scripts/calculate_cp3_sql.py`, `scripts/audit_cp2_34.py`, '
-        '`src/check_cp3_spark_sample.py`, `scripts/report_cp3_snapshots.py`. '
+        'Mã chạy toàn bộ: `scripts/duy_nbt_duy_nbt_calculate_cp3_sql.py`, `scripts/duy_nbt_duy_nbt_audit_cp2_34.py`, '
+        '`src/duy_nbt_spark_audit.py`, `scripts/duy_nbt_duy_nbt_report_cp3_snapshots.py`. '
         'Kiểm thử đáp án tính tay: `tests/test_cp3_snapshots.py`.', '',
         'Snapshot SQL đầy đủ dạng Parquet nén, mẫu kiểm chứng Spark và log lưu tại '
         '`spark_output/cp3_34_30_90_v2/` (được Git bỏ qua). JSON/CSV trong docs chỉ chứa số tổng hợp. '
         'Báo cáo CP3 cũ được giữ riêng.', '',
         'Lệnh tính số liệu và xuất báo cáo trên Windows:', '',
         '```powershell',
-        '.\\venv\\Scripts\\python.exe scripts/audit_cp2_34.py',
-        '.\\venv\\Scripts\\python.exe scripts/calculate_cp3_sql.py',
-        '.\\venv\\Scripts\\python.exe scripts/verify_cp3_30_90.py',
+        '.\\venv\\Scripts\\python.exe scripts/duy_nbt_duy_nbt_audit_cp2_34.py',
+        '.\\venv\\Scripts\\python.exe scripts/duy_nbt_duy_nbt_calculate_cp3_sql.py',
+        '.\\venv\\Scripts\\python.exe scripts/duy_nbt_duy_nbt_verify_cp3_30_90.py',
         'docker compose -f compose.spark.yaml up -d spark-master',
-        'docker compose -f compose.spark.yaml exec -T spark-master /opt/spark/bin/spark-submit --master "local[2]" --driver-memory 1g --conf spark.sql.shuffle.partitions=8 /workspace/src/check_cp3_spark_sample.py',
-        '.\\venv\\Scripts\\python.exe scripts/plot_cp3_distributions.py',
-        '.\\venv\\Scripts\\python.exe scripts/report_cp3_snapshots.py',
-        '.\\venv\\Scripts\\python.exe scripts/update_cp3_notebook.py',
+        'docker compose -f compose.spark.yaml exec -T spark-master /opt/spark/bin/spark-submit --master "local[2]" --driver-memory 1g --conf spark.sql.shuffle.partitions=8 /workspace/src/duy_nbt_spark_audit.py',
+        '.\\venv\\Scripts\\python.exe scripts/duy_nbt_duy_nbt_plot_cp3_distributions.py',
+        '.\\venv\\Scripts\\python.exe scripts/duy_nbt_duy_nbt_report_cp3_snapshots.py',
+        '.\\venv\\Scripts\\python.exe scripts/duy_nbt_duy_nbt_update_cp3_notebook.py',
         '```', '']
     raw='\n'.join(lines)
     visuals=json.loads((DOCS/'nbt_cp3_34_visual_sections.json').read_text(encoding='utf-8'))

@@ -10,7 +10,7 @@ from pyspark import StorageLevel
 
 from data_paths import SILVER
 from spark_session import create_spark
-from profile_nbt_details import add_timing_details, validate_timing_details, PROFILE_COLUMNS
+from duy_nbt_details import add_timing_details, validate_timing_details, PROFILE_COLUMNS
 
 
 def build_legacy_profile(customers, transactions, cutoff="2020-07-28"):

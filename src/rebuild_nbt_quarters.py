@@ -9,7 +9,7 @@ from pyspark import StorageLevel
 from pyspark.sql import Window, functions as F
 
 from evaluate_nbt import PERIODS, distribution, evaluate, period_days
-from profile_nbt import describe_profile, validate_profile
+from duy_nbt_profile import describe_profile, validate_profile
 from spark_session import create_spark
 
 

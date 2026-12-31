@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 import duckdb
-from cp3_config import RUN_DIR
+from duy_nbt_cp3_config import RUN_DIR
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = RUN_DIR

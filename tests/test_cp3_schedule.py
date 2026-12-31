@@ -4,7 +4,7 @@ import unittest
 from datetime import date,timedelta
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from cp3_config import make_schedule,SOURCE_START,FINAL_CUTOFF
+from duy_nbt_cp3_config import make_schedule,SOURCE_START,FINAL_CUTOFF
 
 
 class TestExactDaySchedule(unittest.TestCase):

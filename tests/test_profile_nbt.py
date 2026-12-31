@@ -10,8 +10,8 @@ os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pyspark.sql import SparkSession
-from profile_nbt import build_profile, build_legacy_profile, describe_profile, validate_profile
-from profile_nbt_details import PROFILE_COLUMNS
+from duy_nbt_profile import build_profile, build_legacy_profile, describe_profile, validate_profile
+from duy_nbt_details import PROFILE_COLUMNS
 
 
 class TestTimingProfile(unittest.TestCase):

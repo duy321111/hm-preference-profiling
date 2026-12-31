@@ -4,7 +4,7 @@ import tempfile
 from datetime import date,timedelta
 from pathlib import Path
 import duckdb
-from cp3_config import RUN_DIR,CUTOFFS,BASELINES,COMPARISONS,SOURCE_START,FINAL_CUTOFF
+from duy_nbt_cp3_config import RUN_DIR,CUTOFFS,BASELINES,COMPARISONS,SOURCE_START,FINAL_CUTOFF
 
 
 def main():

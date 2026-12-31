@@ -3,8 +3,8 @@ import json
 import argparse
 from pathlib import Path
 from pyspark.sql import functions as F
-from profile_nbt import build_profile, validate_profile
-from check_cp3_snapshots import compare_values
+from duy_nbt_profile import build_profile, validate_profile
+from duy_nbt_cp3_helpers import compare_values
 from spark_session import create_spark
 
 
@@ -17,7 +17,7 @@ def main():
     manifest=json.loads((sample/'manifest.json').read_text(encoding='utf-8'))
     spark=create_spark('cp3-fixed-sample','ERROR')
     report={'customers':10000,'selection':'first 10000 ordered by md5(customer_id)',
-            'builder':'profile_nbt.build_profile','schema_version':manifest['schema_version'],
+            'builder':'duy_nbt_profile.build_profile','schema_version':manifest['schema_version'],
             'cutoffs':{},'leakage':{},'injected_future':{}}
     try:
         customers=spark.read.parquet(str(sample/'customers.parquet')).cache()

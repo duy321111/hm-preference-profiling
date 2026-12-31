@@ -4,7 +4,7 @@ import tempfile
 from datetime import date,timedelta
 from pathlib import Path
 import duckdb
-from cp3_config import (RUN_DIR,CUTOFFS,BASELINES,COMPARISONS,AUDIT_CUTOFFS,
+from duy_nbt_cp3_config import (RUN_DIR,CUTOFFS,BASELINES,COMPARISONS,AUDIT_CUTOFFS,
                         INJECTION_CUTOFF,INJECTION_DATE,FINAL_CUTOFF,SOURCE_START)
 
 ROOT = Path(__file__).resolve().parents[1]

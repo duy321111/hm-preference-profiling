@@ -6,8 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
 from pyspark.sql import SparkSession, functions as F
-from profile_nbt import build_profile
-from check_cp3_snapshots import compare_values, coverage, drift
+from duy_nbt_profile import build_profile
+from duy_nbt_cp3_helpers import compare_values, coverage, drift
 
 
 class TestCP3Snapshots(unittest.TestCase):

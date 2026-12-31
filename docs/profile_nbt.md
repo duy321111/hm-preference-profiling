@@ -1,6 +1,6 @@
 # CP2 NBT — 34 cột đã chốt
 
-Mỗi khách một dòng, khóa `(customer_id, cutoff_date)`. Ngày chốt **28/7/2020**. Đếm ngày mua khác nhau, không đếm số món; nhiều món cùng ngày chỉ tính một ngày mua. Bản này thay bộ 44 cột thử nghiệm trước đây. [Notebook chính](../notebooks/profile_nbt_duy.ipynb) đã đồng bộ bộ 34 cột và 15 biểu đồ; [notebook cũ](../notebooks/archive/profile_nbt_duy_legacy_before_cp3_34.ipynb) được giữ nguyên để tham khảo.
+Mỗi khách một dòng, khóa `(customer_id, cutoff_date)`. Ngày chốt **28/7/2020**. Đếm ngày mua khác nhau, không đếm số món; nhiều món cùng ngày chỉ tính một ngày mua. Bản này thay bộ 44 cột thử nghiệm trước đây. [Notebook chính](../notebooks/profile_nbt_duy.ipynb) đã đồng bộ bộ 34 cột và 15 biểu đồ.
 
 ## Ba câu hỏi và cách dùng
 
@@ -72,13 +72,12 @@ Không lưu cửa sổ 60/180 ngày, days_since_last, gap_count, purchase_span_d
 
 Bản mới: `spark_output/profile_nbt_34_20200728/`. Báo cáo số tổng hợp: `docs/nbt_cp2_34_metrics.json`. Notebook: `notebooks/profile_nbt_duy.ipynb`. Không đưa Parquet khách thật lên Git.
 
-Dựng từ Silver bằng `src/profile_nbt.py` (chọn tên đầu ra mới nếu đã có):
+Dựng từ Silver bằng `src/duy_nbt_profile.py` (chọn tên đầu ra mới nếu đã có):
 
 ```powershell
-docker compose -f compose.spark.yaml exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master --conf spark.sql.shuffle.partitions=128 --executor-memory 512m /workspace/src/profile_nbt.py --output /output/profile_nbt_34_20200728 --report /output/profile_nbt_34_20200728_report.json --expected-customers 1371980 --expected-cold 52577
+docker compose -f compose.spark.yaml exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master --conf spark.sql.shuffle.partitions=128 --executor-memory 512m /workspace/src/duy_nbt_profile.py --output /output/profile_nbt_34_20200728 --report /output/profile_nbt_34_20200728_report.json --expected-customers 1371980 --expected-cold 52577
 ```
 
-`src/build_nbt_detailed.py` có đường chạy tận dụng 33 cột đã kiểm tra ở bản trước, chỉ tính thêm last_gap_days từ Silver. Chương trình đối chiếu toàn bộ giá trị giữ lại và kiểm tra trước/sau khi ghi; không ghi đè dữ liệu cũ.
 
 **Phân biệt với CP3:** các phép so thứ/quý đứng đầu trong báo cáo CP3 cũ thuộc bộ thử nghiệm trước. Chúng không tự đánh giá last_gap_days, gap_cv hay toàn bộ phân bố thời gian của bộ 34 cột. Cần đánh giá bổ sung trước khi chốt dùng cho dự đoán.
 

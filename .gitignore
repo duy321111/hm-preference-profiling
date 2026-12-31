@@ -27,3 +27,12 @@ data/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local NBT backups and generated intermediates
+/docs/archive/cp3_34_calendar_v1/
+/docs/figures/nbt_cp3_34/
+/docs/figures/nbt_cp3_34_30_90/*.svg
+/notebooks/archive/
+/docs/nbt_cp2_detailed_metrics.json
+/docs/nbt_cp3_34_visual_sections.json
+/src/duy_nbt_build.py

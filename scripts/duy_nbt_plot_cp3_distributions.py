@@ -8,7 +8,7 @@ import json
 import math
 import tempfile
 from pathlib import Path
-from cp3_config import RUN_DIR,CUTOFFS,COMPARISONS,FIGURE_SUBDIR
+from duy_nbt_cp3_config import RUN_DIR,CUTOFFS,COMPARISONS,FIGURE_SUBDIR
 
 import duckdb
 import matplotlib
