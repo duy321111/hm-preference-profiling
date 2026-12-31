@@ -211,7 +211,11 @@ def main():
     output+='Dữ liệu hộp, râu và đuôi phân bố: [CSV box plot](nbt_cp3_34_boxplots.csv). '
     output+='Các số dùng để vẽ: [JSON biểu đồ](nbt_cp3_34_plot_stats.json). '
     output+='Bản xem có biểu đồ nhúng, dùng ngoại tuyến: [HTML](nbt_cp3_34.html).\n'
-    (DOCS/'nbt_cp3_34.md').write_text(output,encoding='utf-8')
+    public_markdown=re.sub(r'!\[[^\]]*\]\(figures/[^)]+\)\n?', '', output)
+    public_markdown=public_markdown.replace('\n\n',
+        '\n\nCác biểu đồ được tính và vẽ khi chạy [notebook](../notebooks/profile_nbt_duy.ipynb). '
+        'Xem bản trình bày có hình tại [HTML](nbt_cp3_34.html); không cần thư mục PNG riêng trên Git.\n\n',1)
+    (DOCS/'nbt_cp3_34.md').write_text(public_markdown,encoding='utf-8')
     render_report(output,DOCS/'nbt_cp3_34.html')
     print('CP3_REPORT_EXPORTED',flush=True)
 

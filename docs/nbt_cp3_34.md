@@ -1,5 +1,7 @@
 # CP3 — Phân bố và kiểm chứng profile 34 cột
 
+Các biểu đồ được tính và vẽ khi chạy [notebook](../notebooks/profile_nbt_duy.ipynb). Xem bản trình bày có hình tại [HTML](nbt_cp3_34.html); không cần thư mục PNG riêng trên Git.
+
 ## CP2 — Phân bố profile đã tạo
 
 Bộ **34 cột**, **1,371,980 khách**, ngày chốt **28/7/2020**. Phần này mô tả profile CP2 thực tế; phần CP3 sau đó dùng 11 snapshot từ 02/10/2019 đến 28/7/2020, mỗi bước đúng 30 ngày. Hai cột định danh kiểm tra khóa; hai cột ngày có biểu đồ thời gian; 30 cột số được thể hiện trong histogram, heatmap và box plot.
@@ -10,42 +12,34 @@ Bộ **34 cột**, **1,371,980 khách**, ngày chốt **28/7/2020**. Phần này
 
 ### Có giá trị, bằng 0 và thiếu dữ liệu
 
-![Có giá trị, bằng 0 và thiếu dữ liệu](figures/nbt_cp3_34_30_90/01_coverage_zero_null.png)
 
 Đọc tỷ lệ NULL trước khi xem nhịp mua: không đủ lịch sử khác với nhịp mua bằng 0. Số đếm bằng 0 là giá trị hợp lệ.
 ### Phân bố mức mua
 
-![Phân bố mức mua](figures/nbt_cp3_34_30_90/02_purchase_counts.png)
 
 Bốn cửa sổ được vẽ riêng, giữ cả khách chưa mua. 80.8% khách có 0 ngày mua trong 30 ngày, 60.9% có 0 ngày mua trong 90 ngày. P99 và Max cho thấy đuôi dài.
 ### Phân bố nhịp mua, CV và khoảng mua mới nhất
 
-![Phân bố nhịp mua, CV và khoảng mua mới nhất](figures/nbt_cp3_34_30_90/03_purchase_gaps.png)
 
 Nhịp mua có giá trị ở 702,325 khách (51.2%); trong nhóm này P50=38 ngày, P90=133 ngày. Histogram chỉ dùng giá trị không NULL. CV không có đơn vị; hai khoảng cách còn lại tính bằng ngày.
 ### Phân bố ngày mua đầu và cuối
 
-![Phân bố ngày mua đầu và cuối](figures/nbt_cp3_34_30_90/04_purchase_dates.png)
 
 Ngày đầu là lần đầu quan sát trong bộ dữ liệu. Các tháng ở ranh giới dữ liệu không trọn vẹn, nên không diễn giải độ cao cột thành mùa vụ.
 ### Phân bố toàn bộ 23 cột lịch
 
-![Phân bố toàn bộ 23 cột lịch](figures/nbt_cp3_34_30_90/05_calendar_count_heatmap.png)
 
 Mỗi hàng cộng thành 100% khách. Heatmap giúp thấy trực tiếp mỗi thuộc tính có bao nhiêu số 0, bao nhiêu khách có lịch sử dày hơn. Ô làm tròn thành 0.0% vẫn có thể chứa một số ít khách; số đếm chính xác được lưu trong JSON.
 ### Box plot 23 cột lịch
 
-![Box plot 23 cột lịch](figures/nbt_cp3_34_30_90/06_calendar_boxes.png)
 
 Chỉ giữ khách có ít nhất một ngày mua trong cửa sổ 365 ngày, nhưng vẫn giữ số 0 ở từng nhóm lịch. Hộp co về 0 là đặc điểm thật của phân bố thưa.
 ### Phân bố lịch tổng thể và trung bình mỗi khách
 
-![Phân bố lịch tổng thể và trung bình mỗi khách](figures/nbt_cp3_34_30_90/07_calendar_shares.png)
 
 Hai cách gộp có trọng số khác nhau. Tỷ trọng chưa điều chỉnh cơ hội quan sát lịch, nên chưa gọi là sở thích.
 ### Box plot thuộc tính theo lượng lịch sử
 
-![Box plot thuộc tính theo lượng lịch sử](figures/nbt_cp3_34_30_90/08_gaps_by_history.png)
 
 So hình dạng phân bố giữa các nhóm trước khi xem độ ổn định. Nhóm 1–2 ngày mua không có median_gap/CV theo định nghĩa CP2.
 
@@ -79,7 +73,6 @@ So hình dạng phân bố giữa các nhóm trước khi xem độ ổn định
 
 ### Độ phủ qua các ngày chốt
 
-![Độ phủ qua các ngày chốt](figures/nbt_cp3_34_30_90/09_coverage_over_time.png)
 
 Tỷ lệ có thuộc tính thay đổi cùng lượng lịch sử; bảng bên dưới cung cấp số khách chính xác.
 
@@ -101,7 +94,6 @@ Tỷ lệ có thuộc tính thay đổi cùng lượng lịch sử; bảng bên 
 
 ### Phân bố thuộc tính qua 11 snapshot
 
-![Phân bố thuộc tính qua 11 snapshot](figures/nbt_cp3_34_30_90/10_snapshot_gap_boxes.png)
 
 Đây là phân bố tại từng mốc, tập đủ điều kiện có thể thay đổi. Các biểu đồ tiếp theo mới đo chênh lệch trên cùng khách.
 
@@ -109,12 +101,10 @@ Tỷ lệ có thuộc tính thay đổi cùng lượng lịch sử; bảng bên 
 
 ### Box plot thay đổi sau đúng 30 ngày
 
-![Box plot thay đổi sau đúng 30 ngày](figures/nbt_cp3_34_30_90/11_change_gaps_days_30.png)
 
 Tách khách có mua thêm để tránh phần lớn giá trị 0 ở khách không mua thêm che khuất biến động.
 ### Box plot thay đổi phân bố lịch sau đúng 30 ngày
 
-![Box plot thay đổi phân bố lịch sau đúng 30 ngày](figures/nbt_cp3_34_30_90/12_change_calendar_days_30.png)
 
 TV biểu diễn mức dịch chuyển toàn bộ phân bố, không chỉ nhãn đứng đầu. Mỗi hộp ghi số khách đủ điều kiện.
 
@@ -136,12 +126,10 @@ TV biểu diễn mức dịch chuyển toàn bộ phân bố, không chỉ nhãn
 
 ### Box plot thay đổi sau đúng 90 ngày
 
-![Box plot thay đổi sau đúng 90 ngày](figures/nbt_cp3_34_30_90/11_change_gaps_days_90.png)
 
 Cùng định nghĩa CP2, ngày chốt cách nhau đúng 90 ngày. Không tính nhịp chỉ từ giao dịch nằm trong một quý.
 ### Box plot thay đổi phân bố lịch sau đúng 90 ngày
 
-![Box plot thay đổi phân bố lịch sau đúng 90 ngày](figures/nbt_cp3_34_30_90/12_change_calendar_days_90.png)
 
 Các cửa sổ 365 ngày vẫn chồng lấn; đây là mức cập nhật profile, chưa chứng minh thói quen hằng năm.
 
@@ -163,7 +151,6 @@ Các cửa sổ 365 ngày vẫn chồng lấn; đây là mức cập nhật prof
 
 ### Box plot biến động theo lượng lịch sử
 
-![Box plot biến động theo lượng lịch sử](figures/nbt_cp3_34_30_90/13_change_by_history.png)
 
 So riêng các nhóm có mua thêm và đủ lịch sử. Hai hàng cùng mốc đầu 29/4/2020, nhưng tập khách có mua thêm trong 30 và 90 ngày có thể khác nhau.
 

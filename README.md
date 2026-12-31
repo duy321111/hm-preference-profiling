@@ -120,9 +120,9 @@ CP2 đã chốt **34 cột**: 2 định danh, 5 mức mua, 4 lịch sử/nhịp 
 
 [CP3 cho bộ 34 cột](docs/nbt_cp3_34.md) đã đối chiếu đầy đủ CP2, tính **11 snapshot, 8 mốc đầu dùng chung để so sau đúng 30 và 90 ngày** (16 cặp) bằng SQL; pipeline Spark được kiểm chứng riêng trên mẫu cố định 10.000 khách. Dữ liệu dùng từ 20/9/2018 đến cutoff 28/7/2020, mỗi profile chỉ nhìn đến ngày chốt của nó. Có [CSV theo nhóm khách](docs/nbt_cp3_34_drift.csv) và [metrics JSON](docs/nbt_cp3_34_metrics.json). Không phát hiện lỗi trong các phép thử đã chạy; nhịp mua biến động mạnh hơn ở nhóm ít lịch sử, chưa kết luận mọi thuộc tính là thói quen bền vững.
 
-Bản trình bày cho review: [HTML có 15 biểu đồ nhúng và phóng to](docs/nbt_cp3_34.html), tách phần CP2 mô tả phân bố và phần CP3 so thời gian. Dùng trục thường, ghi rõ các nhóm giá trị và ngày chốt. Có [CSV phân bố](docs/nbt_cp3_34_distributions.csv) và [CSV box plot](docs/nbt_cp3_34_boxplots.csv), bao gồm cả P99/Max để kiểm tra đuôi phân bố.
+Bản trình bày cho review: [HTML trình bày 15 biểu đồ và phóng to](docs/nbt_cp3_34.html), tách phần CP2 mô tả phân bố và phần CP3 so thời gian. Dùng trục thường, ghi rõ các nhóm giá trị và ngày chốt. Có [CSV phân bố](docs/nbt_cp3_34_distributions.csv) và [CSV box plot](docs/nbt_cp3_34_boxplots.csv), bao gồm cả P99/Max để kiểm tra đuôi phân bố.
 
-[Notebook CP2/CP3 hiện tại](notebooks/profile_nbt_duy.ipynb) đã nhúng đủ 15 hình và có 5 ô kiểm tra số tổng hợp đã chạy. Các bản lưu trữ chỉ giữ cục bộ, không đưa lên Git.
+[Notebook CP2/CP3 hiện tại](notebooks/profile_nbt_duy.ipynb) có code đọc Parquet, tính thống kê và vẽ trực tiếp 15 biểu đồ; output được lưu sau khi chạy. Các bản lưu trữ chỉ giữ cục bộ, không đưa lên Git.
 
 
 ## Hồ sơ món và mức giá (M2, Huy)

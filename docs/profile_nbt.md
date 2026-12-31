@@ -1,6 +1,6 @@
 # CP2 NBT — 34 cột đã chốt
 
-Mỗi khách một dòng, khóa `(customer_id, cutoff_date)`. Ngày chốt **28/7/2020**. Đếm ngày mua khác nhau, không đếm số món; nhiều món cùng ngày chỉ tính một ngày mua. Bản này thay bộ 44 cột thử nghiệm trước đây. [Notebook chính](../notebooks/profile_nbt_duy.ipynb) đã đồng bộ bộ 34 cột và 15 biểu đồ.
+Mỗi khách một dòng, khóa `(customer_id, cutoff_date)`. Ngày chốt **28/7/2020**. Đếm ngày mua khác nhau, không đếm số món; nhiều món cùng ngày chỉ tính một ngày mua. Bản này thay bộ 44 cột thử nghiệm trước đây. [Notebook chính](../notebooks/profile_nbt_duy.ipynb) đã đồng bộ bộ 34 cột và code tính/vẽ 15 biểu đồ từ Parquet.
 
 ## Ba câu hỏi và cách dùng
 

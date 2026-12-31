@@ -36,3 +36,5 @@ Thumbs.db
 /docs/nbt_cp2_detailed_metrics.json
 /docs/nbt_cp3_34_visual_sections.json
 /src/duy_nbt_build.py
+
+/docs/figures/nbt_cp3_34_30_90/*.png
