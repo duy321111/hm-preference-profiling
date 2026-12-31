@@ -75,6 +75,12 @@ def finish(fig, name, title, note):
         marker='## '+heading+'\n'
         part=report.split(marker,1)[1].split('\n## ',1)[0]
         markdown(marker+part)
+    for filename in ['data_dictionary.md','duy_nbt_trinh_bay_ho_so.md']:
+        document=ROOT/'docs'/filename
+        if document.exists():
+            body=re.sub(r'(?m)^(#{1,4}) ',r'#\1 ',document.read_text(encoding='utf-8'))
+            markdown(body)
+            cells[-1]['metadata']['duy_team_dictionary']=filename
     for i,c in enumerate(cells):
         c['id']='duy-nbt-'+str(i)+'-'+hashlib.sha256(c['source'].encode()).hexdigest()[:8]
         c['source']=c['source'].splitlines(keepends=True)
